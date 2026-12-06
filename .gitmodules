@@ -1,0 +1,7 @@
+[submodule "kernel-adaptation-simplified"]
+	path = kernel-adaptation-simplified
+	url = https://github.com/sailfishos-open/kernel-adaptation-simplified
+[submodule "linux"]
+	path = linux
+	url = https://github.com/msm8916-mainline/linux
+	branch = wip/msm8916/7.0

@@ -1,0 +1,2239 @@
+Directory walk started
+Directory walk done - 0 packages
+Temporary output repo path: /parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/.mb2/filtered-output-dir/.repodata/
+Pool started (with 5 workers)
+Pool finished
+Entering 'no-gpg-checks' mode.
+Entering non-interactive mode.
+Verbosity: 2
+Non-option program arguments: 'bc' 'bison' 'clang' 'flex' 'kmod >= 9' 'lz4' 'openssl' 'pkgconfig(ncurses)' 'pkgconfig(openssl)' 'python3-base' 
+Initializing Target
+Retrieving: repomd.xml.asc [.done (862 B/s)]
+Retrieving: repomd.xml.key [.done (3.0 KiB/s)]
+Retrieving: repomd.xml [..done]
+Retrieving: 258c706e3512a7c7386412b49c843ba8fc3c1949814eb83d339773cb216004b9-primary.xml.gz [..done]
+Building repository 'adaptation-common' cache [....done]
+Retrieving: repomd.xml.asc [.done (862 B/s)]
+Retrieving: repomd.xml.key [.done (3.0 KiB/s)]
+Retrieving: repomd.xml [..done (1.5 KiB/s)]
+Retrieving: 45c7fd2ac9d46e7fc2840af5869daa91159a8ebd5640dddeddd8b407655cef67-primary.xml.gz [..done]
+Building repository 'apps' cache [....done]
+Retrieving: repomd.xml.asc [.done (862 B/s)]
+Retrieving: repomd.xml.key [.done (3.0 KiB/s)]
+Retrieving: repomd.xml [..done (1.5 KiB/s)]
+Retrieving: a6f02c6b6bce9578f10170f812cb835a9ebc303f5381213434c73010ba80c4b0-primary.xml.gz [..done (1.3 KiB/s)]
+Building repository 'customer-jolla' cache [....done]
+Retrieving: repomd.xml.asc [.done (862 B/s)]
+Retrieving: repomd.xml.key [.done (3.0 KiB/s)]
+Retrieving: repomd.xml [..done (1.5 KiB/s)]
+Retrieving: 1cb61ea996355add02b1426ed4c1780ea75ce0c04c5d1107c025c3fbd7d8bcae-primary.xml.gz [..done (134 B/s)]
+Building repository 'hotfixes' cache [....done]
+Retrieving: repomd.xml.asc [.done (862 B/s)]
+Retrieving: repomd.xml.key [.done (3.0 KiB/s)]
+Retrieving: repomd.xml [..done (1.5 KiB/s)]
+Retrieving: e11ef69f8ec65d96a88dbe29e1f8491e5fcddd1ee8faa0629eeea4591487a495-primary.xml.gz [.........done (876.4 KiB/s)]
+Building repository 'jolla' cache [....done]
+Retrieving: repomd.xml [....done (1.6 KiB/s)]
+Retrieving: 4a428145d99fc9656575f20bbb598b523f232c9a1fbba8c1a189bbe439883e71-primary.xml.gz [...done (11.7 KiB/s)]
+Building repository 'native-common' cache [....done]
+Retrieving: repomd.xml.asc [.done (862 B/s)]
+Retrieving: repomd.xml.key [.done (3.0 KiB/s)]
+Retrieving: repomd.xml [..done (1.5 KiB/s)]
+Retrieving: 1953aae8834e85fee6ea51b1b37817e4b2ee76aee36f0f94f8342be637e99369-primary.xml.gz [..done (3.6 KiB/s)]
+Building repository 'sdk' cache [....done]
+Checking whether to refresh metadata for dir:/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/.mb2/filtered-output-dir
+Retrieving repository 'dir:/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/.mb2/filtered-output-dir' metadata [.
+Warning: Accepting an unsigned file 'repomd.xml' from repository 'dir:/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/.mb2/filtered-output-dir'.
+done]
+Building repository 'dir:/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/.mb2/filtered-output-dir' cache [...done]
+Loading repository data...
+Reading installed packages...
+Selecting 'kmod-29+git2-1.6.4.jolla.aarch64' from repository 'jolla' for installation.
+'python3-base' is already installed.
+No update candidate for 'python3-base-3.11.15+git1-1.9.3.jolla.aarch64'. The highest available version is already installed.
+Selecting 'bison-3.8.2+git2-1.7.2.jolla.aarch64' from repository 'jolla' for installation.
+Selecting 'flex-2.6.4+git4-1.7.2.jolla.aarch64' from repository 'jolla' for installation.
+'pkgconfig(openssl)' not found in package names. Trying capabilities.
+Adding requirement: 'pkgconfig(openssl)'.
+Selecting 'clang-15.0.7+git1-1.8.10.jolla.aarch64' from repository 'jolla' for installation.
+Selecting 'openssl-3.5.6+git1-1.14.1.jolla.aarch64' from repository 'jolla' for installation.
+'pkgconfig(ncurses)' not found in package names. Trying capabilities.
+Adding requirement: 'pkgconfig(ncurses)'.
+Selecting 'lz4-1.9.4+git1-1.1.3.jolla.aarch64' from repository 'jolla' for installation.
+'bc' not found in package names. Trying capabilities.
+Adding requirement: 'bc'.
+Resolving package dependencies...
+Force resolution: No
+
+The following recommended package was automatically selected:
+openssl
+  3.5.6+git1-1.14.1.jolla
+
+The following 16 NEW packages are going to be installed:
+bison              
+  3.8.2+git2-1.7.2.jolla
+busybox-symlinks-bc
+  1.36.1+git10-1.14.1.jolla
+clang              
+  15.0.7+git1-1.8.10.jolla
+clang-libs         
+  15.0.7+git1-1.8.10.jolla
+cpp                
+  13.4.0+git2-1.9.2.jolla
+flex               
+  2.6.4+git4-1.7.2.jolla
+gcc                
+  13.4.0+git2-1.9.2.jolla
+gcc-c++            
+  13.4.0+git2-1.9.2.jolla
+kmod               
+  29+git2-1.6.4.jolla
+libstdc++-devel    
+  13.4.0+git2-1.9.2.jolla
+llvm-libs          
+  15.0.7+git1-1.8.5.jolla
+lz4                
+  1.9.4+git1-1.1.3.jolla
+mpc                
+  1.3.1+git1-1.13.3.jolla
+ncurses-devel      
+  6.6+git1-1.9.3.jolla
+openssl            
+  3.5.6+git1-1.14.1.jolla
+openssl-devel      
+  3.5.6+git1-1.14.1.jolla
+
+16 new packages to install.
+Overall download size: 94.2 MiB. Already cached: 0 B. After the operation, additional 341.1 MiB will be used.
+Continue? [y/n/v/...? shows all options] (y): y
+committing
+Retrieving: bison-3.8.2+git2-1.7.2.jolla.aarch64 (jolla) (1/16), 366.3 KiB    
+Retrieving: bison-3.8.2+git2-1.7.2.jolla.aarch64.rpm [.........done (101.7 KiB/s)]
+Retrieving: busybox-symlinks-bc-1.36.1+git10-1.14.1.jolla.aarch64 (jolla) (2/16),  16.1 KiB    
+Retrieving: busybox-symlinks-bc-1.36.1+git10-1.14.1.jolla.aarch64.rpm [...done (16.1 KiB/s)]
+Retrieving: flex-2.6.4+git4-1.7.2.jolla.aarch64 (jolla) (3/16), 182.2 KiB    
+Retrieving: flex-2.6.4+git4-1.7.2.jolla.aarch64.rpm [....done (87.9 KiB/s)]
+Retrieving: kmod-29+git2-1.6.4.jolla.aarch64 (jolla) (4/16),  83.6 KiB    
+Retrieving: kmod-29+git2-1.6.4.jolla.aarch64.rpm [..done (16.0 KiB/s)]
+Retrieving: libstdc++-devel-13.4.0+git2-1.9.2.jolla.aarch64 (jolla) (5/16),   2.3 MiB    
+Retrieving: libstdc++-devel-13.4.0+git2-1.9.2.jolla.aarch64.rpm [......done (1.9 MiB/s)]
+Retrieving: llvm-libs-15.0.7+git1-1.8.5.jolla.aarch64 (jolla) (6/16),  19.6 MiB    
+Retrieving: llvm-libs-15.0.7+git1-1.8.5.jolla.aarch64.rpm [............................done (4.7 MiB/s)]
+Retrieving: lz4-1.9.4+git1-1.1.3.jolla.aarch64 (jolla) (7/16), 101.4 KiB    
+Retrieving: lz4-1.9.4+git1-1.1.3.jolla.aarch64.rpm [...done (100.1 KiB/s)]
+Retrieving: mpc-1.3.1+git1-1.13.3.jolla.aarch64 (jolla) (8/16),  61.7 KiB    
+Retrieving: mpc-1.3.1+git1-1.13.3.jolla.aarch64.rpm [..done (15.7 KiB/s)]
+Retrieving: ncurses-devel-6.6+git1-1.9.3.jolla.aarch64 (jolla) (9/16),  75.5 KiB    
+Retrieving: ncurses-devel-6.6+git1-1.9.3.jolla.aarch64.rpm [...done (25.9 KiB/s)]
+Retrieving: openssl-3.5.6+git1-1.14.1.jolla.aarch64 (jolla) (10/16), 354.6 KiB    
+Retrieving: openssl-3.5.6+git1-1.14.1.jolla.aarch64.rpm [....done (101.0 KiB/s)]
+Retrieving: clang-libs-15.0.7+git1-1.8.10.jolla.aarch64 (jolla) (11/16),  20.1 MiB    
+Retrieving: clang-libs-15.0.7+git1-1.8.10.jolla.aarch64.rpm [............................done (5.0 MiB/s)]
+Retrieving: cpp-13.4.0+git2-1.9.2.jolla.aarch64 (jolla) (12/16),  10.0 MiB    
+Retrieving: cpp-13.4.0+git2-1.9.2.jolla.aarch64.rpm [...........done (9.6 MiB/s)]
+Retrieving: openssl-devel-3.5.6+git1-1.14.1.jolla.aarch64 (jolla) (13/16), 312.8 KiB    
+Retrieving: openssl-devel-3.5.6+git1-1.14.1.jolla.aarch64.rpm [..done]
+Retrieving: gcc-13.4.0+git2-1.9.2.jolla.aarch64 (jolla) (14/16),  29.9 MiB    
+Retrieving: gcc-13.4.0+git2-1.9.2.jolla.aarch64.rpm [.....................................done (7.4 MiB/s)]
+Retrieving: gcc-c++-13.4.0+git2-1.9.2.jolla.aarch64 (jolla) (15/16),  10.7 MiB    
+Retrieving: gcc-c++-13.4.0+git2-1.9.2.jolla.aarch64.rpm [..............done (5.3 MiB/s)]
+Retrieving: clang-15.0.7+git1-1.8.10.jolla.aarch64 (jolla) (16/16),  65.8 KiB    
+Retrieving: clang-15.0.7+git1-1.8.10.jolla.aarch64.rpm [...done (8.5 KiB/s)]
+
+Checking for file conflicts: [......done]
+( 1/16) Installing: bison-3.8.2+git2-1.7.2.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/bison-3.8.2+git2-1.7.2.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+( 2/16) Installing: busybox-symlinks-bc-1.36.1+git10-1.14.1.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/busybox-symlinks-bc-1.36.1+git10-1.14.1.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+( 3/16) Installing: flex-2.6.4+git4-1.7.2.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/flex-2.6.4+git4-1.7.2.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+( 4/16) Installing: kmod-29+git2-1.6.4.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/kmod-29+git2-1.6.4.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+( 5/16) Installing: libstdc++-devel-13.4.0+git2-1.9.2.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/libstdc++-devel-13.4.0+git2-1.9.2.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+....done]
+( 6/16) Installing: llvm-libs-15.0.7+git1-1.8.5.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/llvm-libs-15.0.7+git1-1.8.5.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+......done]
+( 7/16) Installing: lz4-1.9.4+git1-1.1.3.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/lz4-1.9.4+git1-1.1.3.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+( 8/16) Installing: mpc-1.3.1+git1-1.13.3.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/mpc-1.3.1+git1-1.13.3.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+( 9/16) Installing: ncurses-devel-6.6+git1-1.9.3.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/ncurses-devel-6.6+git1-1.9.3.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+(10/16) Installing: openssl-3.5.6+git1-1.14.1.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/openssl-3.5.6+git1-1.14.1.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+(11/16) Installing: clang-libs-15.0.7+git1-1.8.10.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/clang-libs-15.0.7+git1-1.8.10.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.......done]
+(12/16) Installing: cpp-13.4.0+git2-1.9.2.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/cpp-13.4.0+git2-1.9.2.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+...done]
+(13/16) Installing: openssl-devel-3.5.6+git1-1.14.1.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/openssl-devel-3.5.6+git1-1.14.1.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+(14/16) Installing: gcc-13.4.0+git2-1.9.2.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/gcc-13.4.0+git2-1.9.2.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+......done]
+(15/16) Installing: gcc-c++-13.4.0+git2-1.9.2.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/gcc-c++-13.4.0+git2-1.9.2.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+...done]
+(16/16) Installing: clang-15.0.7+git1-1.8.10.jolla.aarch64 [.
+warning: /home/.zypp-cache/packages/jolla/oss/aarch64/clang-15.0.7+git1-1.8.10.jolla.aarch64.rpm: Header V3 RSA/SHA256 Signature, key ID 47394f23: NOKEY
+.done]
+CommitResult  (total 16, done 16, error 0, skipped 0, updateMessages 0)
+Entering 'no-gpg-checks' mode.
+Entering non-interactive mode.
+Verbosity: 2
+Initializing Target
+Checking whether to refresh metadata for dir:/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/.mb2/filtered-output-dir
+Retrieving repository 'dir:/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/.mb2/filtered-output-dir' metadata [.
+Warning: Accepting an unsigned file 'repomd.xml' from repository 'dir:/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/.mb2/filtered-output-dir'.
+done]
+Building repository 'dir:/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/.mb2/filtered-output-dir' cache [...done]
+Loading repository data...
+Reading installed packages...
+Computing distribution upgrade...
+Force resolution: No
+Nothing to do.
+Building target platforms: aarch64-meego-linux-gnu
+Building for target aarch64-meego-linux-gnu
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.8ksrw3
++ umask 022
++ cd /parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi
++ LANG=C
++ export LANG
++ unset DISPLAY
++ CFLAGS='-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector --param=ssp-buffer-size=4 -Wformat -Wformat-security -march=armv8-a'
++ export CFLAGS
++ CXXFLAGS='-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector --param=ssp-buffer-size=4 -Wformat -Wformat-security -march=armv8-a'
++ export CXXFLAGS
++ FFLAGS='-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector --param=ssp-buffer-size=4 -Wformat -Wformat-security -march=armv8-a -I/usr/lib64/gfortran/modules'
++ export FFLAGS
++ LD_AS_NEEDED=1
++ export LD_AS_NEEDED
++ export ARCH=arm64
++ ARCH=arm64
++ export LOCALVERSION=-gt510wifi
++ LOCALVERSION=-gt510wifi
++ export CLANG_TRIPLE=
++ CLANG_TRIPLE=
++ export CROSS_COMPILE=
++ CROSS_COMPILE=
++ export CROSS_COMPILE32=
++ CROSS_COMPILE32=
++ export HOSTLDFLAGS=
++ HOSTLDFLAGS=
++ unset CFLAGS CXXFLAGS LDFLAGS
++ rm -rf tmp
++ mkdir -p tmp
++ '[' -e ./sfos-gt510wifi_defconfig ']'
++ cp -f ./sfos-gt510wifi_defconfig linux/arch/arm64/configs/sfos-gt510wifi_defconfig
++ echo '***** Building Image *****'
+***** Building Image *****
+++ nproc
++ make -C linux -j8 O=out sfos-gt510wifi_defconfig
+make: Entering directory '/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux'
+make[1]: Entering directory '/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux/.output'
+  GEN     Makefile
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTLD  scripts/kconfig/conf
+arch/arm64/configs/sfos-gt510wifi_defconfig:751:warning: symbol value '0' invalid for BASE_SMALL
+arch/arm64/configs/sfos-gt510wifi_defconfig:6583:warning: symbol value 'm' invalid for CRYPTO_LIB_CURVE25519_GENERIC
+arch/arm64/configs/sfos-gt510wifi_defconfig:6588:warning: symbol value 'm' invalid for CRYPTO_LIB_POLY1305_GENERIC
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux/.output'
+make: Leaving directory '/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux'
+++ nproc
++ make -C linux -j8 O=out
+make: Entering directory '/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux'
+make[1]: Entering directory '/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux/.output'
+  GEN     Makefile
+  WRAP    arch/arm64/include/generated/uapi/asm/kvm_para.h
+  UPD     include/generated/uapi/linux/version.h
+  WRAP    arch/arm64/include/generated/uapi/asm/errno.h
+  WRAP    arch/arm64/include/generated/uapi/asm/ioctl.h
+  WRAP    arch/arm64/include/generated/uapi/asm/ioctls.h
+  UPD     include/config/kernel.release
+  WRAP    arch/arm64/include/generated/uapi/asm/ipcbuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/msgbuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/poll.h
+  HOSTCC  scripts/dtc/dtc.o
+  HOSTCC  scripts/dtc/flattree.o
+  WRAP    arch/arm64/include/generated/uapi/asm/resource.h
+  WRAP    arch/arm64/include/generated/uapi/asm/sembuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/shmbuf.h
+  HOSTCC  scripts/dtc/fstree.o
+  HOSTCC  scripts/dtc/data.o
+  WRAP    arch/arm64/include/generated/uapi/asm/siginfo.h
+  HOSTCC  scripts/dtc/livetree.o
+  WRAP    arch/arm64/include/generated/uapi/asm/socket.h
+  WRAP    arch/arm64/include/generated/uapi/asm/sockios.h
+  HOSTCC  scripts/dtc/treesource.o
+  WRAP    arch/arm64/include/generated/uapi/asm/stat.h
+  WRAP    arch/arm64/include/generated/uapi/asm/swab.h
+  WRAP    arch/arm64/include/generated/uapi/asm/termbits.h
+  WRAP    arch/arm64/include/generated/uapi/asm/termios.h
+  WRAP    arch/arm64/include/generated/uapi/asm/types.h
+  SYSHDR  arch/arm64/include/generated/uapi/asm/unistd_64.h
+  UPD     include/generated/compile.h
+  UPD     include/generated/utsrelease.h
+  HOSTCC  scripts/dtc/srcpos.o
+  HOSTCC  scripts/dtc/checks.o
+  HOSTCC  scripts/dtc/util.o
+  WRAP    arch/arm64/include/generated/asm/early_ioremap.h
+  WRAP    arch/arm64/include/generated/asm/fprobe.h
+  WRAP    arch/arm64/include/generated/asm/mcs_spinlock.h
+  WRAP    arch/arm64/include/generated/asm/mmzone.h
+  WRAP    arch/arm64/include/generated/asm/qrwlock.h
+  WRAP    arch/arm64/include/generated/asm/qspinlock.h
+  WRAP    arch/arm64/include/generated/asm/parport.h
+  WRAP    arch/arm64/include/generated/asm/user.h
+  WRAP    arch/arm64/include/generated/asm/delay.h
+  WRAP    arch/arm64/include/generated/asm/div64.h
+  WRAP    arch/arm64/include/generated/asm/dma-mapping.h
+  WRAP    arch/arm64/include/generated/asm/dma.h
+  WRAP    arch/arm64/include/generated/asm/emergency-restart.h
+  WRAP    arch/arm64/include/generated/asm/hw_irq.h
+  WRAP    arch/arm64/include/generated/asm/irq_regs.h
+  WRAP    arch/arm64/include/generated/asm/kdebug.h
+  WRAP    arch/arm64/include/generated/asm/kmap_size.h
+  WRAP    arch/arm64/include/generated/asm/local.h
+  WRAP    arch/arm64/include/generated/asm/local64.h
+  WRAP    arch/arm64/include/generated/asm/mmiowb.h
+  WRAP    arch/arm64/include/generated/asm/msi.h
+  WRAP    arch/arm64/include/generated/asm/serial.h
+  WRAP    arch/arm64/include/generated/asm/softirq_stack.h
+  WRAP    arch/arm64/include/generated/asm/switch_to.h
+  LEX     scripts/dtc/dtc-lexer.lex.c
+  WRAP    arch/arm64/include/generated/asm/trace_clock.h
+  WRAP    arch/arm64/include/generated/asm/unwind_user.h
+  WRAP    arch/arm64/include/generated/asm/vga.h
+  YACC    scripts/dtc/dtc-parser.tab.[ch]
+  WRAP    arch/arm64/include/generated/asm/video.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_32.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_64.h
+  SYSHDR  arch/arm64/include/generated/asm/unistd_32.h
+  HOSTCC  scripts/dtc/libfdt/fdt.o
+  SYSHDR  arch/arm64/include/generated/asm/unistd_compat_32.h
+  HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+  HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+  HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+  HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+  HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+  HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+  HOSTCC  scripts/dtc/fdtoverlay.o
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  HOSTLD  scripts/dtc/fdtoverlay
+  HOSTLD  scripts/dtc/dtc
+  HOSTCC  scripts/kallsyms
+  HOSTCC  scripts/sorttable.o
+  HOSTCC  scripts/elf-parse.o
+  TOUCH   include/generated/gcc-plugins.h
+  HOSTCC  scripts/asn1_compiler
+  HOSTCC  scripts/tracepoint-update.o
+  DTC     arch/arm64/boot/dts/qcom/apq8016-samsung-gtelwifiue.dtb
+  DTC     arch/arm64/boot/dts/qcom/apq8016-samsung-matissevewifi.dtb
+  DTC     arch/arm64/boot/dts/qcom/apq8016-sbc.dtb
+  DTC     arch/arm64/boot/dts/qcom/sar2130p-qar2130p.dtb
+  HOSTLD  scripts/tracepoint-update
+  DTC     arch/arm64/boot/dts/qcom/apq8016-sbc-d3-camera-mezzanine.dtbo
+  DTC     arch/arm64/boot/dts/qcom/apq8016-sbc-usb-host.dtbo
+  DTC     arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dtb
+  DTC     arch/arm64/boot/dts/qcom/apq8039-t2.dtb
+  DTC     arch/arm64/boot/dts/qcom/apq8094-sony-xperia-kitakami-karin_windy.dtb
+  DTC     arch/arm64/boot/dts/qcom/apq8096-db820c.dtb
+  DTC     arch/arm64/boot/dts/qcom/apq8096-ifc6640.dtb
+  DTC     arch/arm64/boot/dts/qcom/hamoa-iot-evk.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dtb
+  HOSTLD  scripts/sorttable
+  DTC     arch/arm64/boot/dts/qcom/ipq5018-tplink-archer-ax55-v1.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq5332-rdp441.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq5332-rdp442.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq5332-rdp468.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq5332-rdp474.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq5424-rdp466.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq6018-cp01-c1.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq8074-hk01.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq8074-hk10-c1.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq8074-hk10-c2.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq9574-rdp418.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq9574-rdp433.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq9574-rdp449.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq9574-rdp453.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq9574-rdp454.dtb
+  DTC     arch/arm64/boot/dts/qcom/kaanapali-mtp.dtb
+  DTC     arch/arm64/boot/dts/qcom/kaanapali-qrd.dtb
+  DTC     arch/arm64/boot/dts/qcom/lemans-evk.dtb
+  DTC     arch/arm64/boot/dts/qcom/lemans-evk-camera-csi1-imx577.dtbo
+  DTC     arch/arm64/boot/dts/qcom/lemans-evk-camera.dtbo
+  DTC     arch/arm64/boot/dts/qcom/lemans-el2.dtbo
+  DTC     arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dtb
+  GEN     arch/arm64/include/generated/asm/cpucap-defs.h
+  GEN     arch/arm64/include/generated/asm/sysreg-defs.h
+  DTC     arch/arm64/boot/dts/qcom/monaco-evk.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8216-samsung-fortuna3g.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-alcatel-alto5-vdf.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dtb
+  CC      scripts/mod/empty.o
+  HOSTCC  scripts/mod/mk_elfconfig
+  DTC     arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dtb
+  CC      scripts/mod/devicetable-offsets.s
+  DTC     arch/arm64/boot/dts/qcom/msm8916-ark-peach.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dtb
+  MKELF   scripts/mod/elfconfig.h
+  DTC     arch/arm64/boot/dts/qcom/msm8916-asus-z010d.dtb
+  HOSTCC  scripts/mod/modpost.o
+  DTC     arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dtb
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  UPD     scripts/mod/devicetable-offsets.h
+  DTC     arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dtb
+  HOSTCC  scripts/mod/file2alias.o
+  DTC     arch/arm64/boot/dts/qcom/msm8916-huawei-y635.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-lg-c50.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-lg-m216.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-motorola-harpia.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-motorola-osprey.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-motorola-surnia.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-mtp.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-a3ltezt.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-a5ltezt.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-a5u-eur.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-coreprimeltevzw.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-e5.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-e7.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-fortunaltezt.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-gprimeltecan.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-grandmax.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-grandprimelte.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-gt58.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-heatqlte.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-j3ltetw.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-j5.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-j5x.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-rossa.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-samsung-on7.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-thwc-ufi001c.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-thwc-uf896.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-vivo-y21l.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-wingtech-wt86518.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-wingtech-wt86528.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-xiaoxun-jz0145-v33.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-yiming-uz801v3.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8917-xiaomi-riva.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8929-wingtech-wt82918hd.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8937-xiaomi-land.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8939-alcatel-idol3.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8939-asus-z00t.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8939-huawei-kiwi.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8939-longcheer-l9100.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8939-samsung-a7.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8939-sony-xperia-kanuti-tulip.dtb
+  HOSTLD  scripts/mod/modpost
+  DTC     arch/arm64/boot/dts/qcom/msm8939-wingtech-wt82918.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8939-wingtech-wt82918hd.dtb
+  CC      kernel/bounds.s
+  DTC     arch/arm64/boot/dts/qcom/msm8953-flipkart-rimob.dtb
+  UPD     include/generated/timeconst.h
+  CHKSHA1 ../include/linux/atomic/atomic-arch-fallback.h
+  CHKSHA1 ../include/linux/atomic/atomic-instrumented.h
+  DTC     arch/arm64/boot/dts/qcom/msm8953-motorola-potter.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8953-xiaomi-daisy.dtb
+  CHKSHA1 ../include/linux/atomic/atomic-long.h
+  DTC     arch/arm64/boot/dts/qcom/msm8953-xiaomi-mido.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8953-xiaomi-vince.dtb
+  UPD     include/generated/bounds.h
+  DTC     arch/arm64/boot/dts/qcom/msm8956-sony-xperia-loire-kugo.dtb
+  CC      arch/arm64/kernel/asm-offsets.s
+  DTC     arch/arm64/boot/dts/qcom/msm8956-sony-xperia-loire-suzu.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8976-longcheer-l9360.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8992-lg-bullhead-rev-10.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8992-lg-bullhead-rev-101.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8992-lg-h815.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8992-xiaomi-libra.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8994-huawei-angler-rev-101.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon-cityman.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8994-sony-xperia-kitakami-ivy.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8994-sony-xperia-kitakami-karin.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8994-sony-xperia-kitakami-satsuki.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8994-sony-xperia-kitakami-sumire.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996-mtp.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8994-sony-xperia-kitakami-suzuran.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996-oneplus3.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996-sony-xperia-tone-dora.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996-sony-xperia-tone-keyaki.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996-sony-xperia-tone-kagura.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996-xiaomi-gemini.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996pro-xiaomi-natrium.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996pro-xiaomi-scorpio.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-asus-novago-tp370ql.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-fxtec-pro1.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-hp-envy-x2.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-lenovo-miix-630.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-mtp.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-oneplus-cheeseburger.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-oneplus-dumpling.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-sony-xperia-yoshino-lilac.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-sony-xperia-yoshino-maple.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-sony-xperia-yoshino-poplar.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-xiaomi-sagit.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcm6490-idp.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcm6490-particle-tachyon.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcm6490-shift-otter.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs404-evb-1000.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs404-evb-4000.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs615-ride.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dtb
+  UPD     include/generated/asm-offsets.h
+  CC      kernel/sched/rq-offsets.s
+  DTC     arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtbo
+  DTC     arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-vision-mezzanine.dtbo
+  DTC     arch/arm64/boot/dts/qcom/qcs6490-thundercomm-rubikpi3.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs8300-ride.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs9100-ride.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs9100-ride-r3.dtb
+  DTC     arch/arm64/boot/dts/qcom/qdu1000-idp.dtb
+  DTC     arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dtb
+  DTC     arch/arm64/boot/dts/qcom/qrb2210-rb1.dtb
+  DTC     arch/arm64/boot/dts/qcom/qrb2210-rb1-vision-mezzanine.dtbo
+  DTC     arch/arm64/boot/dts/qcom/qrb4210-rb2.dtb
+  DTC     arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb
+  DTC     arch/arm64/boot/dts/qcom/qrb5165-rb5-vision-mezzanine.dtbo
+  DTC     arch/arm64/boot/dts/qcom/qru1000-idp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sa8155p-adp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sa8295p-adp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sa8540p-ride.dtb
+  DTC     arch/arm64/boot/dts/qcom/sa8775p-ride.dtb
+  DTC     arch/arm64/boot/dts/qcom/sa8775p-ride-r3.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-acer-aspire1.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-el2.dtbo
+  DTC     arch/arm64/boot/dts/qcom/sc7180-idp.dtb
+  UPD     include/generated/rq-offsets.h
+  CALL    ../scripts/checksyscalls.sh
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r1.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r1-lte.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r3.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r3-lte.dtb
+  LDS     arch/arm64/kernel/vdso/vdso.lds
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dtb
+  CC      arch/arm64/kernel/vdso/vgettimeofday.o
+  AS      arch/arm64/kernel/vdso/note.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r3.dtb
+  AS      arch/arm64/kernel/vdso/sigreturn.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r4.dtb
+  CC      arch/arm64/kernel/vdso/vgetrandom.o
+  AS      arch/arm64/kernel/vdso/vgetrandom-chacha.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r1.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r1-kb.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r1-lte.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r3.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r3-kb.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r3-lte.dtb
+  LD      arch/arm64/kernel/vdso/vdso.so.dbg
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dtb
+  VDSOSYM include/generated/vdso-offsets.h
+  OBJCOPY arch/arm64/kernel/vdso/vdso.so
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9-kb.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9-lte.dtb
+  LDS     scripts/module.lds
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r10.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r10-kb.dtb
+  CC      init/main.o
+  HOSTCC  usr/gen_init_cpio
+  CC      arch/arm64/kernel/debug-monitors.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r10-lte.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-r4.dtb
+  UPD     init/utsversion-tmp.h
+  CC      kernel/fork.o
+  CC      arch/arm64/mm/dma-mapping.o
+  CC      arch/arm64/net/bpf_jit_comp.o
+  CC      arch/arm64/mm/extable.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-r9.dtb
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  AR      usr/built-in.a
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-r10.dtb
+  AS      arch/arm64/kernel/entry.o
+  CC      kernel/exec_domain.o
+  CC      arch/arm64/kvm/hyp-constants.s
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-nots-r4.dtb
+  CC      arch/arm64/kernel/irq.o
+  CC      arch/arm64/mm/fault.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-nots-r5.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-nots-r9.dtb
+  CC      init/do_mounts.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-nots-r10.dtb
+  CC      arch/arm64/kvm/hyp/vhe/timer-sr.o
+  CC      arch/arm64/kernel/fpsimd.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-lte-parade.dtb
+  LDS     arch/arm64/kvm/hyp/nvhe/hyp.lds
+  CC      arch/arm64/kvm/hyp/nvhe/timer-sr.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-lte-ti.dtb
+  CC      arch/arm64/mm/init.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-parade.dtb
+  CC      arch/arm64/kvm/hyp/vhe/sysreg-sr.o
+  CC      kernel/panic.o
+  CC      arch/arm64/kernel/entry-common.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-ti.dtb
+  CC      init/do_mounts_initrd.o
+  CC      arch/arm64/kvm/hyp/nvhe/sysreg-sr.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360-lte.dtb
+  AS      arch/arm64/mm/cache.o
+  CC      arch/arm64/mm/copypage.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360-wifi.dtb
+  AS      arch/arm64/net/bpf_timed_may_goto.o
+  AR      arch/arm64/net/built-in.a
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom-r1.dtb
+  CC      certs/system_keyring.o
+  CC      kernel/cpu.o
+  CC      init/initramfs.o
+  AS      arch/arm64/kernel/entry-fpsimd.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom-r1-lte.dtb
+  CC      arch/arm64/kernel/process.o
+  HOSTCC  certs/extract-cert
+  CC      arch/arm64/mm/flush.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom-r2.dtb
+  CC      arch/arm64/kvm/hyp/vhe/debug-sr.o
+  CERT    certs/x509_certificate_list
+  CC      arch/arm64/kvm/hyp/nvhe/debug-sr.nvhe.o
+  CERT    certs/signing_key.x509
+  AS      certs/system_certificates.o
+  AR      certs/built-in.a
+  UPD     arch/arm64/kvm/hyp_constants.h
+  CC      arch/arm64/kvm/hyp/pgtable.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom-r2-lte.dtb
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom-r3.dtb
+  CC      arch/arm64/mm/ioremap.o
+  CC      init/calibrate.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom-r3-lte.dtb
+  CC      init/init_task.o
+  CC      arch/arm64/kernel/ptrace.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-quackingstick-r0.dtb
+  CC      arch/arm64/kvm/hyp/vhe/switch.o
+  CC      arch/arm64/mm/mmap.o
+  CC      arch/arm64/kvm/hyp/nvhe/switch.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-quackingstick-r0-lte.dtb
+  CC      kernel/exit.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-boe.dtb
+  CC      init/version.o
+  CC      arch/arm64/kvm/hyp/vhe/tlb.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-inx.dtb
+  CC      arch/arm64/mm/pgd.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-inx-rt5682s.dtb
+  AR      init/built-in.a
+  CC      arch/arm64/mm/mem_encrypt.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-boe-rt5682s.dtb
+  CC      arch/arm64/kernel/setup.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-r1.dtb
+  CC      arch/arm64/crypto/ghash-ce-glue.o
+  CC      arch/arm64/kvm/hyp/nvhe/tlb.nvhe.o
+  AS      arch/arm64/crypto/ghash-ce-core.o
+  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-r1-lte.dtb
+  CC      arch/arm64/mm/mmu.o
+  CC      arch/arm64/kvm/../../../virt/kvm/kvm_main.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-crd.dtb
+  CC      kernel/softirq.o
+  CC      arch/arm64/kvm/hyp/vhe/../vgic-v3-sr.o
+  CC      arch/arm64/kernel/signal.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-crd-pro.dtb
+  CC      arch/arm64/crypto/aes-ce-ccm-glue.o
+  AS      arch/arm64/kvm/hyp/nvhe/hyp-init.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-evoker.dtb
+  AS      arch/arm64/kvm/hyp/nvhe/host.nvhe.o
+  CC      arch/arm64/kvm/hyp/nvhe/hyp-main.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-evoker-lte.dtb
+  AS      arch/arm64/crypto/aes-ce-ccm-core.o
+  CC      arch/arm64/crypto/aes-glue-ce.o
+  CC      arch/arm64/mm/context.o
+  CC      kernel/resource.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1.dtb
+  CC      arch/arm64/kvm/hyp/vhe/../aarch32.o
+  CC      arch/arm64/kernel/sys.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dtb
+  CC      arch/arm64/kvm/hyp/nvhe/hyp-smp.nvhe.o
+  AS      arch/arm64/mm/proc.o
+  CC      arch/arm64/mm/pageattr.o
+  AS      arch/arm64/crypto/aes-ce.o
+  CC      arch/arm64/crypto/aes-glue-neon.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r1.dtb
+  CC      arch/arm64/kernel/stacktrace.o
+  CC      arch/arm64/kvm/hyp/vhe/../vgic-v2-cpuif-proxy.o
+  CC      kernel/sysctl.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r1-lte.dtb
+  CC      arch/arm64/mm/fixmap.o
+  CC      arch/arm64/kvm/hyp/nvhe/psci-relay.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-zombie.dtb
+  AS      arch/arm64/crypto/aes-neon.o
+  AS      arch/arm64/crypto/aes-neonbs-core.o
+  CC      arch/arm64/crypto/aes-neonbs-glue.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-zombie-lte.dtb
+  AS      arch/arm64/kvm/hyp/vhe/../entry.o
+  AS      arch/arm64/kvm/hyp/vhe/../fpsimd.o
+  AS      arch/arm64/kvm/hyp/vhe/../hyp-entry.o
+  CC      arch/arm64/kvm/hyp/vhe/../exception.o
+  CC      kernel/capability.o
+  CC      kernel/ptrace.o
+  CC      arch/arm64/mm/contpte.o
+  CC      arch/arm64/kernel/time.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-zombie-nvme.dtb
+  CC      arch/arm64/kvm/hyp/nvhe/early_alloc.nvhe.o
+  CC [M]  arch/arm64/crypto/sm4-ce-glue.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-herobrine-zombie-nvme-lte.dtb
+  CC      arch/arm64/kernel/traps.o
+  CC      arch/arm64/kvm/../../../virt/kvm/eventfd.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-idp.dtb
+  CC      arch/arm64/mm/hugetlbpage.o
+  AR      arch/arm64/kvm/hyp/vhe/built-in.a
+  AS [M]  arch/arm64/crypto/sm4-ce-core.o
+  CC      mm/filemap.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-idp2.dtb
+  CC [M]  arch/arm64/crypto/sm4-neon-glue.o
+  CC      arch/arm64/kvm/hyp/nvhe/page_alloc.nvhe.o
+  CC      kernel/user.o
+  DTC     arch/arm64/boot/dts/qcom/sc7280-crd-r3.dtb
+  AS [M]  arch/arm64/crypto/sm4-neon-core.o
+  AR      arch/arm64/crypto/built-in.a
+  CC      arch/arm64/kernel/io.o
+  LD [M]  arch/arm64/crypto/sm4-ce.o
+  LD [M]  arch/arm64/crypto/sm4-neon.o
+  CC      arch/arm64/mm/mteswap.o
+  DTC     arch/arm64/boot/dts/qcom/sc8180x-lenovo-flex-5g.dtb
+  CC      kernel/signal.o
+  CC      arch/arm64/kvm/../../../virt/kvm/binary_stats.o
+  DTC     arch/arm64/boot/dts/qcom/sc8180x-primus.dtb
+  CC      fs/open.o
+  DTC     arch/arm64/boot/dts/qcom/sc8280xp-crd.dtb
+  CC      arch/arm64/kernel/vdso.o
+  AS      arch/arm64/kvm/hyp/nvhe/cache.nvhe.o
+  CC      arch/arm64/kvm/hyp/nvhe/setup.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sc8280xp-el2.dtbo
+  DTC     arch/arm64/boot/dts/qcom/sc8280xp-huawei-gaokun3.dtb
+  CC      arch/arm64/mm/gcs.o
+  CC      fs/read_write.o
+  DTC     arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb
+  AS      arch/arm64/kernel/hyp-stub.o
+  CC      arch/arm64/kernel/psci.o
+  DTC     arch/arm64/boot/dts/qcom/sc8280xp-microsoft-arcata.dtb
+  AR      arch/arm64/mm/built-in.a
+  CC      ipc/compat.o
+  DTC     arch/arm64/boot/dts/qcom/sc8280xp-microsoft-blackrock.dtb
+  CC      mm/mempool.o
+  CC      arch/arm64/kvm/hyp/nvhe/mm.nvhe.o
+  CC      arch/arm64/kernel/cpu_ops.o
+  DTC     arch/arm64/boot/dts/qcom/sda660-inforce-ifc6560.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm450-lenovo-tbx605f.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm450-motorola-ali.dtb
+  CC      ipc/util.o
+  DTC     arch/arm64/boot/dts/qcom/sdm630-sony-xperia-ganges-kirin.dtb
+  CC      ipc/msgutil.o
+  CC      arch/arm64/kernel/return_address.o
+  DTC     arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile-discovery.dtb
+  CC      mm/oom_kill.o
+  DTC     arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile-pioneer.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile-voyager.dtb
+  CC      fs/file_table.o
+  CC      kernel/sys.o
+  CC      arch/arm64/kvm/hyp/nvhe/mem_protect.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sdm632-fairphone-fp3.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm632-motorola-ocean.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm636-sony-xperia-ganges-mermaid.dtb
+  CC      arch/arm64/kernel/cpuinfo.o
+  CC      arch/arm64/kernel/cpu_errata.o
+  DTC     arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm670-google-sargo.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm845-db845c.dtb
+  CC      ipc/msg.o
+  CC      fs/super.o
+  CC      mm/fadvise.o
+  CC      arch/arm64/kernel/cpufeature.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtbo
+  DTC     arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm845-google-blueline.dtb
+  CC      arch/arm64/kvm/../../../virt/kvm/vfio.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dtb
+  CC      arch/arm64/kvm/hyp/nvhe/sys_regs.nvhe.o
+  CC      mm/maccess.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-lg-judyp.dtb
+  CC      ipc/sem.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-mtp.dtb
+  CC      kernel/umh.o
+  CC      security/keys/gc.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dtb
+  CC      fs/char_dev.o
+  CC      mm/page-writeback.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dtb
+  CC      arch/arm64/kernel/alternative.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-samsung-starqltechn.dtb
+  CC      arch/arm64/kvm/hyp/nvhe/pkvm.nvhe.o
+  CC      kernel/workqueue.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama-akari.dtb
+  CC      security/keys/key.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama-akatsuki.dtb
+  CC      fs/stat.o
+  CC      arch/arm64/kernel/cacheinfo.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama-apollo.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm845-xiaomi-beryllium-ebbg.dtb
+  CC      ipc/shm.o
+  CC      arch/arm64/kernel/smp.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-xiaomi-beryllium-tianma.dtb
+  CC      security/keys/keyring.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-xiaomi-polaris.dtb
+  CC      arch/arm64/kvm/hyp/nvhe/stacktrace.nvhe.o
+  CC      mm/folio-compat.o
+  DTC     arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dtb
+  CC      fs/exec.o
+  DTC     arch/arm64/boot/dts/qcom/sdm850-huawei-matebook-e-2019.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdm850-lenovo-yoga-c630.dtb
+  CC      mm/readahead.o
+  CC      arch/arm64/kvm/hyp/nvhe/ffa.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sdm850-samsung-w737.dtb
+  CC      ipc/syscall.o
+  CC      arch/arm64/kernel/smp_spin_table.o
+  DTC     arch/arm64/boot/dts/qcom/sdx75-idp.dtb
+  CC      security/keys/keyctl.o
+  DTC     arch/arm64/boot/dts/qcom/sm4250-oneplus-billie2.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm4450-qrd.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6115-fxtec-pro1x.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6115p-lenovo-j606f.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6125-sony-xperia-seine-pdx201.dtb
+  CC      arch/arm64/kernel/topology.o
+  DTC     arch/arm64/boot/dts/qcom/sm6125-xiaomi-ginkgo.dtb
+  CC      ipc/ipc_sysctl.o
+  DTC     arch/arm64/boot/dts/qcom/sm6125-xiaomi-laurel-sprout.dtb
+  CC      fs/pipe.o
+  DTC     arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6375-sony-xperia-murray-pdx225.dtb
+  CC      mm/swap.o
+  DTC     arch/arm64/boot/dts/qcom/sm7125-xiaomi-curtana.dtb
+  CC      kernel/pid.o
+  CC      arch/arm64/kvm/hyp/nvhe/../vgic-v3-sr.nvhe.o
+  CC      ipc/mqueue.o
+  DTC     arch/arm64/boot/dts/qcom/sm7125-xiaomi-joyeuse.dtb
+  AS      arch/arm64/kernel/smccc-call.o
+  CC      security/keys/permission.o
+  CC      arch/arm64/kernel/syscall.o
+  DTC     arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm7325-nothing-spacewar.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8150-hdk.dtb
+  CC      security/keys/process_keys.o
+  CC      fs/namei.o
+  DTC     arch/arm64/boot/dts/qcom/sm8150-microsoft-surface-duo.dtb
+  CC      arch/arm64/kernel/proton-pack.o
+  CC      kernel/task_work.o
+  DTC     arch/arm64/boot/dts/qcom/sm8150-mtp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8150-sony-xperia-kumano-bahamut.dtb
+  CC      arch/arm64/kvm/hyp/nvhe/../aarch32.nvhe.o
+  CC      mm/truncate.o
+  CC      ipc/namespace.o
+  DTC     arch/arm64/boot/dts/qcom/sm8150-sony-xperia-kumano-griffin.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8250-hdk.dtb
+  CC      kernel/extable.o
+  CC      security/keys/request_key.o
+  CC      arch/arm64/kernel/idle.o
+  DTC     arch/arm64/boot/dts/qcom/sm8250-mtp.dtb
+  CC      ipc/mq_sysctl.o
+  DTC     arch/arm64/boot/dts/qcom/sm8250-samsung-r8q.dtb
+  CC      arch/arm64/kvm/hyp/nvhe/../vgic-v2-cpuif-proxy.nvhe.o
+  CC      arch/arm64/kernel/patching.o
+  CC      mm/vmscan.o
+  DTC     arch/arm64/boot/dts/qcom/sm8250-samsung-x1q.dtb
+  AR      ipc/built-in.a
+  CC      security/commoncap.o
+  CC      kernel/params.o
+  DTC     arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo-pdx203.dtb
+  CC      security/keys/request_key_auth.o
+  DTC     arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo-pdx206.dtb
+  CC      arch/arm64/kernel/pi/idreg-override.o
+  AS      arch/arm64/kvm/hyp/nvhe/../entry.nvhe.o
+  AS      arch/arm64/kvm/hyp/nvhe/../fpsimd.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-boe.dtb
+  AS      arch/arm64/kvm/hyp/nvhe/../hyp-entry.nvhe.o
+  CC      arch/arm64/kvm/hyp/nvhe/../exception.nvhe.o
+  CC      security/keys/user_defined.o
+  DTC     arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-csot.dtb
+  CC      kernel/kthread.o
+  HOSTCC  arch/arm64/kernel/pi/relacheck
+  CC      crypto/api.o
+  CC      arch/arm64/kernel/pi/map_kernel.o
+  DTC     arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dtb
+  CC      security/keys/compat.o
+  CC      fs/fcntl.o
+  DTC     arch/arm64/boot/dts/qcom/sm8350-hdk.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8350-microsoft-surface-duo2.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8350-mtp.dtb
+  CC      arch/arm64/kvm/hyp/nvhe/../pgtable.nvhe.o
+  CC      arch/arm64/kernel/pi/map_range.o
+  CC      crypto/cipher.o
+  DTC     arch/arm64/boot/dts/qcom/sm8350-sony-xperia-sagami-pdx214.dtb
+  CC      security/keys/compat_dh.o
+  DTC     arch/arm64/boot/dts/qcom/sm8350-sony-xperia-sagami-pdx215.dtb
+  CC      kernel/sys_ni.o
+  DTC     arch/arm64/boot/dts/qcom/sm8450-hdk.dtb
+  CC      arch/arm64/kernel/pi/lib-fdt.o
+  CC      crypto/algapi.o
+  CC      kernel/nsproxy.o
+  CC      fs/ioctl.o
+  DTC     arch/arm64/boot/dts/qcom/sm8450-qrd.dtb
+  CC      arch/arm64/kernel/pi/lib-fdt_ro.o
+  CC      security/keys/proc.o
+  DTC     arch/arm64/boot/dts/qcom/sm8450-samsung-r0q.dtb
+  CC      arch/arm64/kernel/pi/relocate.o
+  DTC     arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara-pdx223.dtb
+  AS      arch/arm64/kvm/hyp/nvhe/../../../kernel/smccc-call.nvhe.o
+  DTC     arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara-pdx224.dtb
+  AS      arch/arm64/kvm/hyp/nvhe/../../../lib/clear_page.nvhe.o
+  CC      arch/arm64/kernel/pi/kaslr_early.o
+  AS      arch/arm64/kvm/hyp/nvhe/../../../lib/copy_page.nvhe.o
+  AS      arch/arm64/kvm/hyp/nvhe/../../../lib/memcpy.nvhe.o
+  CC      security/keys/sysctl.o
+  AS      arch/arm64/kvm/hyp/nvhe/../../../lib/memset.nvhe.o
+  HOSTCC  arch/arm64/kvm/hyp/nvhe/gen-hyprel
+  DTC     arch/arm64/boot/dts/qcom/sm8550-hdk.dtb
+  CC      fs/readdir.o
+  CC      kernel/nstree.o
+  LD      arch/arm64/kvm/hyp/nvhe/kvm_nvhe.tmp.o
+  HYPREL  arch/arm64/kvm/hyp/nvhe/hyp-reloc.S
+  AS      arch/arm64/kvm/hyp/nvhe/hyp-reloc.o
+  LD      arch/arm64/kvm/hyp/nvhe/kvm_nvhe.rel.o
+  HYPCOPY arch/arm64/kvm/hyp/nvhe/kvm_nvhe.o
+  AR      arch/arm64/kvm/hyp/nvhe/built-in.a
+  AR      arch/arm64/kvm/hyp/built-in.a
+  CC      crypto/scatterwalk.o
+  CC      arch/arm64/kvm/../../../virt/kvm/coalesced_mmio.o
+  OBJCOPY arch/arm64/kernel/pi/idreg-override.pi.o
+  OBJCOPY arch/arm64/kernel/pi/map_kernel.pi.o
+  OBJCOPY arch/arm64/kernel/pi/map_range.pi.o
+  OBJCOPY arch/arm64/kernel/pi/lib-fdt.pi.o
+  OBJCOPY arch/arm64/kernel/pi/lib-fdt_ro.pi.o
+  OBJCOPY arch/arm64/kernel/pi/relocate.pi.o
+  OBJCOPY arch/arm64/kernel/pi/kaslr_early.pi.o
+  AR      arch/arm64/kernel/pi/built-in.a
+  CC      arch/arm64/kernel/rsi.o
+  DTC     arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtbo
+  CC      security/keys/dh.o
+  DTC     arch/arm64/boot/dts/qcom/sm8550-mtp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8550-qrd.dtb
+  CC      crypto/proc.o
+  CC      arch/arm64/kernel/jump_label.o
+  CC      arch/arm64/kvm/../../../virt/kvm/irqchip.o
+  CC      fs/select.o
+  CC      kernel/nscommon.o
+  DTC     arch/arm64/boot/dts/qcom/sm8550-samsung-q5q.dtb
+  CC      security/keys/keyctl_pkey.o
+  CC      arch/arm64/kernel/sys32.o
+  DTC     arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb
+  CC      mm/shrinker.o
+  CC      crypto/aead.o
+  DTC     arch/arm64/boot/dts/qcom/sm8650-hdk.dtb
+  CC      kernel/notifier.o
+  AR      security/keys/built-in.a
+  CC      security/min_addr.o
+  CC      arch/arm64/kernel/signal32.o
+  CC      arch/arm64/kvm/../../../virt/kvm/dirty_ring.o
+  DTC     arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtbo
+  DTC     arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtbo
+  OVL     arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb
+  OVL     arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8650-mtp.dtb
+  CC      mm/shmem.o
+  CC      crypto/lskcipher.o
+  DTC     arch/arm64/boot/dts/qcom/sm8650-qrd.dtb
+  CC      kernel/ksysfs.o
+  CC      security/device_cgroup.o
+  CC      fs/dcache.o
+  DTC     arch/arm64/boot/dts/qcom/sm8750-mtp.dtb
+  CC      arch/arm64/kvm/../../../virt/kvm/guest_memfd.o
+  DTC     arch/arm64/boot/dts/qcom/sm8750-qrd.dtb
+  CC      arch/arm64/kernel/sys_compat.o
+  CC      kernel/cred.o
+  DTC     arch/arm64/boot/dts/qcom/x1e001de-devkit.dtb
+  CC      crypto/skcipher.o
+  AR      security/built-in.a
+  CC      mm/util.o
+  DTC     arch/arm64/boot/dts/qcom/x1-el2.dtbo
+  AS      arch/arm64/kernel/sigreturn32.o
+  DTC     arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtb
+  AS      arch/arm64/kernel/kuser32.o
+  CC      arch/arm64/kernel/ftrace.o
+  CC      arch/arm64/kvm/arm.o
+  CC      kernel/reboot.o
+  DTC     arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled.dtb
+  CC      fs/inode.o
+  CC      crypto/bpf_crypto_skcipher.o
+  AS      arch/arm64/kernel/entry-ftrace.o
+  CC      arch/arm64/kernel/module.o
+  CC      arch/arm64/kernel/module-plts.o
+  CC      crypto/ahash.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-asus-vivobook-s15.dtb
+  CC      kernel/async.o
+  CC      mm/mmzone.o
+  CC      mm/vmstat.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-asus-zenbook-a14.dtb
+  CC      arch/arm64/kernel/perf_regs.o
+  CC      kernel/range.o
+  CC      kernel/smpboot.o
+  CC      block/bdev.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-crd.dtb
+  CC      crypto/shash.o
+  CC      kernel/ucount.o
+  CC      arch/arm64/kernel/perf_callchain.o
+  CC      fs/attr.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-dell-inspiron-14-plus-7441.dtb
+  CC      mm/backing-dev.o
+  CC      kernel/regset.o
+  CC      block/fops.o
+  CC      arch/arm64/kvm/mmu.o
+  CC      crypto/akcipher.o
+  CC      arch/arm64/kernel/hw_breakpoint.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-dell-latitude-7455.dtb
+  CC      fs/bad_inode.o
+  CC      kernel/ksyms_common.o
+  CC      fs/file.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dtb
+  CC      crypto/sig.o
+  CC      kernel/groups.o
+  CC      block/bio.o
+  AS      arch/arm64/kernel/sleep.o
+  CC      arch/arm64/kernel/suspend.o
+  CC      mm/mm_init.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-hp-elitebook-ultra-g1q.dtb
+  CC      crypto/kpp.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-hp-omnibook-x14.dtb
+  CC      arch/arm64/kernel/efi.o
+  CC      kernel/sched/core.o
+  CC      arch/arm64/kvm/mmio.o
+  CC      fs/filesystems.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-lenovo-yoga-slim7x.dtb
+  CC      mm/percpu.o
+  CC      crypto/dh.o
+  AS      arch/arm64/kernel/efi-rt-wrapper.o
+  CC      arch/arm64/kernel/kaslr.o
+  CC      block/elevator.o
+  CC      arch/arm64/kernel/elfcore.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dtb
+  CC      fs/namespace.o
+  CC      crypto/dh_helper.o
+  CC      arch/arm64/kvm/psci.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13.dtb
+  CC      arch/arm64/kernel/mte.o
+  ASN.1   crypto/rsapubkey.asn1.[ch]
+  ASN.1   crypto/rsaprivkey.asn1.[ch]
+  CC      crypto/rsa.o
+  CC      block/blk-core.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus15.dtb
+  CC      crypto/rsa_helper.o
+  AS      arch/arm64/kernel/vdso-wrap.o
+  CC      arch/arm64/kernel/probes/uprobes.o
+  CC      arch/arm64/kvm/hypercalls.o
+  DTC     arch/arm64/boot/dts/qcom/x1e80100-qcp.dtb
+  CC      crypto/rsa-pkcs1pad.o
+  CC      mm/slab_common.o
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14.dtb
+  CC      arch/arm64/kernel/probes/decode-insn.o
+  CC      crypto/rsassa-pkcs1.o
+  CC      arch/arm64/kvm/pvtime.o
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14-lcd.dtb
+  CC      block/blk-sysfs.o
+  CC      arch/arm64/kernel/probes/simulate-insn.o
+  CC      crypto/acompress.o
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-crd.dtb
+  AR      arch/arm64/kernel/probes/built-in.a
+  AS      arch/arm64/kernel/head.o
+  LDS     arch/arm64/kernel/vmlinux.lds
+  CC      arch/arm64/kvm/inject_fault.o
+  CC      fs/seq_file.o
+  AR      arch/arm64/kernel/built-in.a
+  CC      block/blk-flush.o
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-hp-omnibook-x14.dtb
+  CC      io_uring/io_uring.o
+  CC      kernel/sched/fair.o
+  CC      mm/compaction.o
+  CC      crypto/scompress.o
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-lenovo-thinkbook-16.dtb
+  CC      block/blk-settings.o
+  CC      fs/xattr.o
+  DTC     arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dtb
+  CC      crypto/algboss.o
+  OVL     arch/arm64/boot/dts/qcom/apq8016-sbc-d3-camera-mezzanine.dtb
+  OVL     arch/arm64/boot/dts/qcom/apq8016-sbc-usb-host.dtb
+  OVL     arch/arm64/boot/dts/qcom/lemans-evk-camera-csi1-imx577.dtb
+  CC      arch/arm64/kvm/va_layout.o
+  OVL     arch/arm64/boot/dts/qcom/lemans-evk-camera.dtb
+  OVL     arch/arm64/boot/dts/qcom/lemans-evk-el2.dtb
+  CC      block/blk-ioc.o
+  OVL     arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtb
+  OVL     arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-vision-mezzanine.dtb
+  OVL     arch/arm64/boot/dts/qcom/qcs9100-ride-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/qcs9100-ride-r3-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/qrb2210-rb1-vision-mezzanine.dtb
+  OVL     arch/arm64/boot/dts/qcom/qrb5165-rb5-vision-mezzanine.dtb
+  OVL     arch/arm64/boot/dts/qcom/sc7180-acer-aspire1-el2.dtb
+  CC      crypto/testmgr.o
+  OVL     arch/arm64/boot/dts/qcom/sc8280xp-crd-el2.dtb
+  CC      fs/libfs.o
+  OVL     arch/arm64/boot/dts/qcom/sc8280xp-huawei-gaokun3-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/sc8280xp-microsoft-arcata-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/sc8280xp-microsoft-blackrock-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtb
+  OVL     arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb
+  CC      arch/arm64/kvm/handle_exit.o
+  OVL     arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb
+  CC      block/blk-map.o
+  OVL     arch/arm64/boot/dts/qcom/x1e001de-devkit-el2.dtb
+  CC      crypto/cmac.o
+  OVL     arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled-el2.dtb
+  CC      mm/show_mem.o
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-asus-vivobook-s15-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-asus-zenbook-a14-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-crd-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-dell-inspiron-14-plus-7441-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-dell-latitude-7455-el2.dtb
+  CC      io_uring/opdef.o
+  CC      crypto/hmac.o
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-hp-elitebook-ultra-g1q-el2.dtb
+  CC      block/blk-merge.o
+  CC      fs/fs-writeback.o
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-hp-omnibook-x14-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-lenovo-yoga-slim7x-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1-el2.dtb
+  CC      mm/interval_tree.o
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus15-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1e80100-qcp-el2.dtb
+  CC      arch/arm64/kvm/config.o
+  CC      io_uring/kbuf.o
+  OVL     arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14-lcd-el2.dtb
+  CC      crypto/crypto_null.o
+  OVL     arch/arm64/boot/dts/qcom/x1p42100-crd-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1p42100-hp-omnibook-x14-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1p42100-lenovo-thinkbook-16-el2.dtb
+  OVL     arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali-el2.dtb
+  CC      mm/list_lru.o
+  CC      kernel/sched/build_policy.o
+  CC      arch/arm64/kvm/guest.o
+  CC      crypto/sha1.o
+  CC      block/blk-timeout.o
+  CC      io_uring/rsrc.o
+  CC      crypto/sha256.o
+  CC      mm/workingset.o
+  CC      block/blk-lib.o
+  CC      kernel/locking/mutex.o
+  CC      crypto/sha512.o
+  CC      arch/arm64/kvm/debug.o
+  CC      block/blk-mq.o
+  CC      mm/debug.o
+  CC      fs/pnode.o
+  CC      io_uring/notif.o
+  CC      crypto/sha3.o
+  CC      kernel/locking/semaphore.o
+  CC      fs/splice.o
+  CC      mm/gup.o
+  CC      arch/arm64/kvm/reset.o
+  CC      crypto/ecb.o
+  CC      io_uring/tctx.o
+  CC      crypto/cbc.o
+  CC      kernel/locking/rwsem.o
+  CC      crypto/xts.o
+  CC      io_uring/filetable.o
+  CC      arch/arm64/kvm/sys_regs.o
+  CC      kernel/locking/percpu-rwsem.o
+  CC      fs/sync.o
+  CC      kernel/sched/build_utility.o
+  CC      crypto/ctr.o
+  CC      io_uring/rw.o
+  CC      kernel/locking/spinlock.o
+  CC      mm/mmap_lock.o
+  CC      crypto/gcm.o
+  CC      fs/utimes.o
+  CC      block/blk-mq-tag.o
+  CC      kernel/locking/osq_lock.o
+  CC      kernel/locking/qspinlock.o
+  CC      fs/d_path.o
+  CC      io_uring/poll.o
+  CC      mm/vma_init.o
+  CC      crypto/ccm.o
+  CC      block/blk-mq-dma.o
+  CC      kernel/locking/rtmutex_api.o
+  CC      mm/highmem.o
+  CC      fs/stack.o
+  CC      block/blk-stat.o
+  CC      crypto/aes.o
+  CC      kernel/locking/qrwlock.o
+  CC      fs/fs_struct.o
+  CC      arch/arm64/kvm/stacktrace.o
+  CC      io_uring/tw.o
+  CC      mm/memory.o
+  CC      crypto/crc32c.o
+  CC      block/blk-mq-sysfs.o
+  AR      kernel/locking/built-in.a
+  CC      crypto/authenc.o
+  CC      fs/statfs.o
+  AS      arch/arm64/lib/clear_page.o
+  AS      arch/arm64/lib/clear_user.o
+  AS      arch/arm64/lib/copy_from_user.o
+  CC      io_uring/wait.o
+  AS      arch/arm64/lib/copy_page.o
+  CC      arch/arm64/kvm/vgic-sys-reg-v3.o
+  AS      arch/arm64/lib/copy_to_user.o
+  CC      arch/arm64/lib/csum.o
+  CC      block/blk-mq-cpumap.o
+  AR      kernel/sched/built-in.a
+  CC      kernel/power/qos.o
+  CC      arch/arm64/lib/delay.o
+  CC      crypto/authencesn.o
+  CC      fs/fs_pin.o
+  CC      arch/arm64/lib/insn.o
+  CC      fs/nsfs.o
+  CC      block/blk-mq-sched.o
+  CC      io_uring/eventfd.o
+  CC      arch/arm64/kvm/fpsimd.o
+  CC      kernel/power/main.o
+  AS      arch/arm64/lib/memchr.o
+  AS      arch/arm64/lib/memcmp.o
+  CC      crypto/rng.o
+  AS      arch/arm64/lib/memcpy.o
+  AS      arch/arm64/lib/memset.o
+  AS      arch/arm64/lib/strchr.o
+  AS      arch/arm64/lib/strcmp.o
+  AS      arch/arm64/lib/strlen.o
+  AS      arch/arm64/lib/strncmp.o
+  AS      arch/arm64/lib/strnlen.o
+  CC      io_uring/uring_cmd.o
+  AS      arch/arm64/lib/strrchr.o
+  AS      arch/arm64/lib/tishift.o
+  AS      arch/arm64/lib/mte.o
+  CC [M]  arch/arm64/lib/xor-neon.o
+  CC      block/ioctl.o
+  CC      fs/fs_dirent.o
+  CC      kernel/power/process.o
+  CC      arch/arm64/kvm/pkvm.o
+  CC      crypto/drbg.o
+  CC      fs/fs_context.o
+In file included from /usr/include/stdint.h:34,
+                 from /srv/mer/toolings/SailfishOS-5.2.0.22/opt/cross/lib/gcc/aarch64-meego-linux-gnu/13.4.0/include/arm_neon.h:35,
+                 from ../arch/arm64/include/asm/neon-intrinsics.h:33,
+                 from ../arch/arm64/lib/xor-neon.c:11:
+/usr/include/bits/stdint-intn.h:27:19: error: conflicting types for ‘int64_t’; have ‘__int64_t’ {aka ‘long int’}
+   27 | typedef __int64_t int64_t;
+      |                   ^~~~~~~
+In file included from ../include/linux/kasan-checks.h:5,
+                 from ../include/asm-generic/rwonce.h:26,
+                 from ../arch/arm64/include/asm/rwonce.h:67,
+                 from ../include/linux/compiler.h:372,
+                 from ../include/linux/build_bug.h:5,
+                 from ../include/linux/container_of.h:5,
+                 from ../include/linux/list.h:5,
+                 from ../include/linux/module.h:12,
+                 from ../arch/arm64/lib/xor-neon.c:10:
+../include/linux/types.h:116:33: note: previous declaration of ‘int64_t’ with type ‘int64_t’ {aka ‘long long int’}
+  116 | typedef s64                     int64_t;
+      |                                 ^~~~~~~
+In file included from /usr/include/stdint.h:37:
+/usr/include/bits/stdint-uintn.h:27:20: error: conflicting types for ‘uint64_t’; have ‘__uint64_t’ {aka ‘long unsigned int’}
+   27 | typedef __uint64_t uint64_t;
+      |                    ^~~~~~~~
+../include/linux/types.h:114:33: note: previous declaration of ‘uint64_t’ with type ‘uint64_t’ {aka ‘long long unsigned int’}
+  114 | typedef u64                     uint64_t;
+      |                                 ^~~~~~~~
+make[4]: *** [../scripts/Makefile.build:289: arch/arm64/lib/xor-neon.o] Error 1
+make[3]: *** [../scripts/Makefile.build:548: arch/arm64/lib] Error 2
+make[3]: *** Waiting for unfinished jobs....
+  CC      mm/mincore.o
+  CC      io_uring/openclose.o
+  CC      kernel/power/poweroff.o
+  CC      crypto/jitterentropy.o
+  CC      block/genhd.o
+  CC      fs/fs_parser.o
+  AR      kernel/power/built-in.a
+  CC      kernel/printk/printk.o
+  CC      crypto/jitterentropy-kcapi.o
+  CC      arch/arm64/kvm/arch_timer.o
+  CC      mm/mlock.o
+  CC      io_uring/sqpoll.o
+  CC      crypto/ghash-generic.o
+  CC      fs/fsopen.o
+  CC      io_uring/xattr.o
+  CC      block/ioprio.o
+  CC      crypto/ecc.o
+  CC      mm/mmap.o
+  CC      fs/init.o
+  CC      arch/arm64/kvm/trng.o
+  CC      io_uring/nop.o
+  CC      block/badblocks.o
+  CC      kernel/irq/irqdesc.o
+  CC      kernel/printk/printk_safe.o
+  CC      io_uring/fs.o
+  CC      fs/kernel_read_file.o
+  CC      arch/arm64/kvm/vmid.o
+  CC      kernel/printk/nbcon.o
+  CC      block/partitions/core.o
+  CC      kernel/irq/handle.o
+  CC      crypto/ecdh.o
+  CC      io_uring/splice.o
+  CC      fs/mnt_idmapping.o
+  CC      mm/mmu_gather.o
+  CC      kernel/printk/printk_ringbuffer.o
+  CC      kernel/irq/manage.o
+  CC      block/partitions/msdos.o
+  CC      crypto/ecdh_helper.o
+  CC      arch/arm64/kvm/emulate-nested.o
+  CC      fs/remap_range.o
+  CC      io_uring/sync.o
+  CC      crypto/asymmetric_keys/asymmetric_type.o
+  CC      kernel/printk/sysctl.o
+  CC      mm/mprotect.o
+  CC      block/partitions/efi.o
+  AR      kernel/printk/built-in.a
+  CC      crypto/asymmetric_keys/restrict.o
+  CC      block/blk-rq-qos.o
+  CC      io_uring/msg_ring.o
+  CC      fs/pidfs.o
+  CC      kernel/irq/spurious.o
+  CC      crypto/asymmetric_keys/signature.o
+  CC      crypto/asymmetric_keys/public_key.o
+  AR      block/partitions/built-in.a
+  CC      io_uring/advise.o
+  CC      block/disk-events.o
+  CC      mm/mremap.o
+  CC      arch/arm64/kvm/nested.o
+  CC      kernel/irq/resend.o
+  CC      crypto/kdf_sp800108.o
+  ASN.1   crypto/asymmetric_keys/x509.asn1.[ch]
+  ASN.1   crypto/asymmetric_keys/x509_akid.asn1.[ch]
+  CC      crypto/asymmetric_keys/x509_loader.o
+  CC      fs/file_attr.o
+  CC      io_uring/statx.o
+  CC      block/blk-ia-ranges.o
+  CC      crypto/asymmetric_keys/x509_public_key.o
+  CC      kernel/irq/chip.o
+  ASN.1   crypto/asymmetric_keys/pkcs7.asn1.[ch]
+  CC      arch/arm64/kvm/at.o
+  CC      io_uring/timeout.o
+  CC      block/early-lookup.o
+  CC      crypto/asymmetric_keys/pkcs7_trust.o
+  CC      mm/msync.o
+  CC      fs/fserror.o
+  CC      crypto/asymmetric_keys/pkcs7_verify.o
+  CC      kernel/irq/dummychip.o
+  CC      kernel/rcu/update.o
+  CC      block/bsg.o
+  CC      fs/nullfs.o
+  CC      mm/page_vma_mapped.o
+  CC      io_uring/cancel.o
+  ASN.1   crypto/asymmetric_keys/pkcs8.asn1.[ch]
+  CC      crypto/asymmetric_keys/x509.asn1.o
+  CC      kernel/irq/devres.o
+  CC      crypto/asymmetric_keys/x509_akid.asn1.o
+  CC      crypto/asymmetric_keys/x509_cert_parser.o
+  CC      arch/arm64/kvm/vgic/vgic.o
+  CC      fs/buffer.o
+  CC      block/blk-cgroup.o
+  CC      kernel/irq/kexec.o
+  CC      crypto/asymmetric_keys/pkcs7.asn1.o
+  CC      mm/pagewalk.o
+  CC      crypto/asymmetric_keys/pkcs7_parser.o
+  CC      io_uring/waitid.o
+  CC      kernel/rcu/sync.o
+  CC      kernel/rcu/srcutree.o
+  CC      kernel/irq/autoprobe.o
+  CC [M]  crypto/asymmetric_keys/pkcs8.asn1.o
+  CC [M]  crypto/asymmetric_keys/pkcs8_parser.o
+  CC      arch/arm64/kvm/vgic/vgic-init.o
+  CC      io_uring/register.o
+  AR      crypto/asymmetric_keys/built-in.a
+  LD [M]  crypto/asymmetric_keys/pkcs8_key_parser.o
+  CC      mm/pgtable-generic.o
+  CC [M]  crypto/md5.o
+  CC      kernel/irq/irqdomain.o
+  CC      block/blk-cgroup-rwstat.o
+  CC      kernel/rcu/tree.o
+  CC      fs/mpage.o
+  CC [M]  crypto/blake2b.o
+  CC      block/blk-throttle.o
+  CC      mm/rmap.o
+  CC      arch/arm64/kvm/vgic/vgic-irqfd.o
+  CC [M]  crypto/des_generic.o
+  CC      kernel/irq/proc.o
+  CC      io_uring/truncate.o
+  CC      fs/proc_namespace.o
+  CC [M]  crypto/sm4.o
+  CC      arch/arm64/kvm/vgic/vgic-v2.o
+  CC      kernel/irq/cpuhotplug.o
+  CC      block/mq-deadline.o
+  CC      io_uring/memmap.o
+  CC [M]  crypto/deflate.o
+  CC      fs/direct-io.o
+  CC      kernel/irq/msi.o
+  CC [M]  crypto/crc32.o
+  CC      io_uring/alloc_cache.o
+  CC      arch/arm64/kvm/vgic/vgic-v3.o
+  CC      mm/vmalloc.o
+  CC      block/kyber-iosched.o
+  CC [M]  crypto/lz4.o
+  CC      fs/notify/fsnotify.o
+  CC      kernel/rcu/rcu_segcblist.o
+  CC      io_uring/query.o
+  CC      kernel/irq/ipi.o
+  CC [M]  crypto/xxhash_generic.o
+  AR      kernel/rcu/built-in.a
+  CC      fs/notify/notification.o
+  CC      mm/vma.o
+  CC      kernel/irq/affinity.o
+  CC      arch/arm64/kvm/vgic/vgic-v4.o
+  CC      io_uring/zcrx.o
+  CC      block/bfq-iosched.o
+  CC [M]  crypto/af_alg.o
+  CC      fs/notify/group.o
+  AR      kernel/irq/built-in.a
+  AR      kernel/livepatch/built-in.a
+  AR      kernel/liveupdate/built-in.a
+  CC      kernel/dma/mapping.o
+  CC      fs/notify/mark.o
+  CC      arch/arm64/kvm/vgic/vgic-mmio.o
+  CC [M]  crypto/algif_hash.o
+  CC      kernel/dma/direct.o
+  CC      io_uring/io-wq.o
+  CC      mm/vma_exec.o
+  CC      fs/notify/fdinfo.o
+  CC      arch/arm64/kvm/vgic/vgic-mmio-v2.o
+  CC [M]  crypto/algif_skcipher.o
+  CC      fs/notify/dnotify/dnotify.o
+  CC      mm/process_vm_access.o
+  CC      fs/eventpoll.o
+  CC      kernel/dma/ops_helpers.o
+  CC      block/bfq-wf2q.o
+  CC      io_uring/futex.o
+  AR      fs/notify/dnotify/built-in.a
+  CC      fs/notify/inotify/inotify_fsnotify.o
+  CC      kernel/dma/contiguous.o
+  CC      mm/mseal.o
+  CC [M]  crypto/algif_rng.o
+  CC      arch/arm64/kvm/vgic/vgic-mmio-v3.o
+  CC      fs/notify/inotify/inotify_user.o
+  CC      block/bfq-cgroup.o
+  CC      io_uring/epoll.o
+  CC      kernel/dma/coherent.o
+  CC      mm/page_alloc.o
+  CC [M]  crypto/algif_aead.o
+  CC      block/bio-integrity.o
+  CC      io_uring/napi.o
+  CC      arch/arm64/kvm/vgic/vgic-kvm-device.o
+  CC      kernel/dma/swiotlb.o
+  AR      fs/notify/inotify/built-in.a
+  CC      fs/notify/fanotify/fanotify.o
+  CC      mm/page_frag_cache.o
+  CC      block/blk-integrity.o
+  CC [M]  crypto/zstd.o
+  CC      fs/anon_inodes.o
+  CC      io_uring/net.o
+  CC      fs/notify/fanotify/fanotify_user.o
+  CC      arch/arm64/kvm/vgic/vgic-its.o
+  CC [M]  crypto/essiv.o
+  CC      kernel/dma/pool.o
+  CC      block/t10-pi.o
+  CC      mm/init-mm.o
+  CC      kernel/dma/remap.o
+  CC [M]  crypto/xor.o
+  CC      kernel/entry/common.o
+  CC      block/bio-integrity-auto.o
+  AR      kernel/dma/built-in.a
+  CC      io_uring/cmd_net.o
+  AR      fs/notify/fanotify/built-in.a
+  AR      fs/notify/built-in.a
+  CC      kernel/entry/virt.o
+  CC      fs/signalfd.o
+  CC [M]  crypto/async_tx/async_tx.o
+  CC      arch/arm64/kvm/vgic/vgic-debug.o
+  CC      mm/memblock.o
+  CC      block/blk-mq-debugfs.o
+  AR      kernel/entry/built-in.a
+  AR      kernel/unwind/built-in.a
+  CC      kernel/module/main.o
+  CC [M]  crypto/async_tx/async_xor.o
+  CC      io_uring/fdinfo.o
+  CC      fs/timerfd.o
+  CC      block/blk-pm.o
+  CC      kernel/module/strict_rwx.o
+  CC      arch/arm64/kvm/vgic/vgic-v3-nested.o
+  CC      block/holder.o
+  CC      crypto/rsapubkey.asn1.o
+  CC      crypto/rsaprivkey.asn1.o
+  CC      io_uring/bpf_filter.o
+  LD [M]  crypto/crc32-cryptoapi.o
+  AR      crypto/built-in.a
+  CC      fs/eventfd.o
+  CC      mm/slub.o
+  CC      kernel/kcmp.o
+  CC      arch/arm64/kvm/vgic/vgic-v5.o
+  AR      block/built-in.a
+  CC      mm/madvise.o
+  CC      fs/aio.o
+  CC      fs/locks.o
+  CC      kernel/module/kmod.o
+  AR      io_uring/built-in.a
+  CC      mm/page_io.o
+  CC      arch/arm64/kvm/pmu-emul.o
+  CC      fs/binfmt_script.o
+  CC      kernel/module/tree_lookup.o
+  CC      kernel/freezer.o
+  CC      arch/arm64/kvm/pmu.o
+  CC      kernel/module/kallsyms.o
+  CC      fs/binfmt_elf.o
+  CC      kernel/module/procfs.o
+  CC      mm/swap_state.o
+  CC      kernel/profile.o
+  AR      arch/arm64/kvm/built-in.a
+  AR      arch/arm64/built-in.a
+  CC      kernel/module/sysfs.o
+  CC      mm/swapfile.o
+  CC      kernel/stacktrace.o
+  CC      mm/dmapool.o
+  CC      fs/compat_binfmt_elf.o
+  AR      kernel/module/built-in.a
+  CC      fs/backing-file.o
+  CC      kernel/time/time.o
+  CC      mm/hugetlb.o
+  CC      fs/mbcache.o
+  CC      fs/posix_acl.o
+  CC      fs/coredump.o
+  CC      kernel/time/timer.o
+  CC      kernel/futex/core.o
+  CC      mm/hugetlb_sysfs.o
+  CC      kernel/futex/syscalls.o
+  CC      kernel/smp.o
+  CC      kernel/time/hrtimer.o
+  CC      kernel/futex/pi.o
+  CC      kernel/uid16.o
+  CC      fs/drop_caches.o
+  CC      kernel/time/sleep_timeout.o
+  CC      mm/hugetlb_sysctl.o
+  CC      fs/sysctls.o
+  CC      kernel/futex/requeue.o
+  CC      mm/hugetlb_cma.o
+  CC      kernel/kallsyms.o
+  CC      kernel/time/timekeeping.o
+  CC      fs/fhandle.o
+  CC      kernel/futex/waitwake.o
+  CC      kernel/time/ntp.o
+  CC      fs/iomap/trace.o
+  CC      kernel/acct.o
+  CC      mm/sparse.o
+  AR      kernel/futex/built-in.a
+  CC      kernel/time/clocksource.o
+  CC      fs/quota/dquot.o
+  CC      fs/quota/quota.o
+  CC      fs/quota/kqid.o
+  CC      fs/iomap/iter.o
+  CC      mm/sparse-vmemmap.o
+  CC      kernel/time/jiffies.o
+  CC      kernel/compat.o
+  CC      fs/proc/task_mmu.o
+  CC      kernel/time/timer_list.o
+  CC      fs/iomap/buffered-io.o
+  CC      kernel/cgroup/cgroup.o
+  CC      fs/kernfs/mount.o
+  CC      kernel/time/timeconv.o
+  CC      mm/mmu_notifier.o
+  CC      fs/proc/inode.o
+  CC      kernel/time/timecounter.o
+  CC      kernel/time/alarmtimer.o
+  AR      fs/quota/built-in.a
+  CC      fs/iomap/direct-io.o
+  CC      fs/kernfs/inode.o
+  CC      mm/ksm.o
+  CC      kernel/cgroup/rstat.o
+  CC      fs/sysfs/file.o
+  CC      kernel/time/posix-timers.o
+  CC      fs/proc/root.o
+  CC      fs/kernfs/dir.o
+  CC      fs/iomap/ioend.o
+  CC      fs/sysfs/dir.o
+  CC      kernel/utsname.o
+  CC      fs/sysfs/symlink.o
+  CC      fs/proc/base.o
+  CC      fs/iomap/fiemap.o
+  CC      mm/migrate.o
+  CC      fs/kernfs/file.o
+  CC      kernel/time/posix-cpu-timers.o
+  CC      fs/sysfs/mount.o
+  CC      fs/iomap/seek.o
+  CC      kernel/time/posix-clock.o
+  CC      fs/sysfs/group.o
+  CC      fs/kernfs/symlink.o
+  CC      fs/configfs/inode.o
+  CC      kernel/cgroup/namespace.o
+  CC      fs/iomap/bio.o
+  CC      kernel/time/itimer.o
+  AR      fs/sysfs/built-in.a
+  CC      fs/configfs/file.o
+  CC      fs/proc/generic.o
+  AR      fs/kernfs/built-in.a
+  CC      kernel/user_namespace.o
+  CC      mm/huge_memory.o
+  CC      fs/iomap/swapfile.o
+  CC      kernel/time/clockevents.o
+  CC      kernel/cgroup/cgroup-v1.o
+  CC      fs/proc/array.o
+  CC      fs/configfs/dir.o
+  CC      kernel/pid_namespace.o
+  AR      fs/iomap/built-in.a
+  CC      fs/configfs/symlink.o
+  CC      kernel/time/tick-common.o
+  CC      mm/khugepaged.o
+  CC      kernel/cgroup/freezer.o
+  CC      fs/proc/fd.o
+  CC      fs/devpts/inode.o
+  CC      fs/configfs/mount.o
+  CC      kernel/time/tick-broadcast.o
+  CC      mm/page_counter.o
+  CC      kernel/cgroup/legacy_freezer.o
+  CC      fs/ext4/balloc.o
+  CC      fs/proc/proc_tty.o
+  CC      fs/configfs/item.o
+  AR      fs/devpts/built-in.a
+  CC      fs/jbd2/transaction.o
+  CC      kernel/time/tick-broadcast-hrtimer.o
+  CC      kernel/cgroup/pids.o
+  AR      fs/configfs/built-in.a
+  CC      fs/ext4/bitmap.o
+  CC      fs/proc/cmdline.o
+  CC      kernel/time/sched_clock.o
+  CC      kernel/cgroup/cpuset.o
+  UPD     kernel/config_data
+  CC      mm/memcontrol.o
+  CC      fs/jbd2/commit.o
+  CC      fs/proc/consoles.o
+  CC      fs/ext4/block_validity.o
+  CC      kernel/time/tick-oneshot.o
+  CC      fs/ramfs/inode.o
+  CC      fs/ramfs/file-mmu.o
+  CC      fs/proc/cpuinfo.o
+  CC      kernel/time/tick-sched.o
+  CC      fs/ext4/dir.o
+  CC      fs/proc/devices.o
+  CC      fs/ext4/ext4_jbd2.o
+  AR      fs/ramfs/built-in.a
+  CC      mm/vmpressure.o
+  CC      fs/jbd2/recovery.o
+  CC      fs/proc/interrupts.o
+  CC      kernel/time/timer_migration.o
+  CC      fs/hugetlbfs/inode.o
+  AR      kernel/cgroup/built-in.a
+  CC      fs/proc/loadavg.o
+  CC      mm/swap_cgroup.o
+  CC      fs/ext4/extents.o
+  CC      fs/jbd2/checkpoint.o
+  CC      kernel/time/vsyscall.o
+  CC      fs/proc/meminfo.o
+  CC      fs/fat/cache.o
+  CC      kernel/stop_machine.o
+  CC      fs/jbd2/revoke.o
+  CC      mm/bpf_memcontrol.o
+  CC      fs/proc/stat.o
+  AR      fs/hugetlbfs/built-in.a
+  CC      fs/proc/uptime.o
+  CC      kernel/time/timekeeping_debug.o
+  CC      fs/fat/dir.o
+  CC      kernel/time/namespace.o
+  CC      fs/jbd2/journal.o
+  CC      mm/hugetlb_cgroup.o
+  CC      mm/page_isolation.o
+  CC      fs/proc/util.o
+  CC      fs/ext4/extents_status.o
+  AR      kernel/time/built-in.a
+  CC      kernel/audit.o
+  CC      fs/proc/version.o
+  CC      fs/exportfs/expfs.o
+  CC      fs/proc/softirqs.o
+  CC      fs/fat/fatent.o
+  CC      mm/early_ioremap.o
+  CC      fs/fat/file.o
+  AR      fs/exportfs/built-in.a
+  CC      fs/proc/namespaces.o
+  CC      kernel/auditfilter.o
+  CC      fs/ext4/file.o
+  CC      mm/cma.o
+  CC      fs/fat/inode.o
+  CC      fs/nls/nls_base.o
+  AR      fs/jbd2/built-in.a
+  CC      fs/proc/self.o
+  CC      kernel/auditsc.o
+  CC      kernel/audit_watch.o
+  CC      fs/nls/nls_cp437.o
+  CC      fs/ext4/fsmap.o
+  CC      fs/proc/thread_self.o
+  CC      mm/secretmem.o
+  CC      fs/nls/nls_ascii.o
+  AR      fs/unicode/built-in.a
+  CC      fs/ext4/fsync.o
+  CC      fs/autofs/init.o
+  CC      fs/proc/proc_sysctl.o
+  CC      fs/nls/nls_iso8859-1.o
+  CC      fs/fat/misc.o
+  CC [M]  fs/nls/nls_ucs2_utils.o
+  CC      fs/fat/nfs.o
+  CC      mm/memfd.o
+  CC      kernel/audit_fsnotify.o
+  CC      fs/autofs/inode.o
+  CC      fs/ext4/hash.o
+  AR      fs/nls/built-in.a
+  CC      fs/proc/proc_net.o
+  CC      fs/fat/namei_vfat.o
+  CC      mm/ioremap.o
+  CC      kernel/audit_tree.o
+  CC      kernel/seccomp.o
+  CC      fs/ext4/ialloc.o
+  CC      fs/autofs/root.o
+  CC      fs/autofs/symlink.o
+  CC      fs/proc/kmsg.o
+  CC      mm/execmem.o
+  CC      fs/proc/page.o
+  AR      fs/fat/built-in.a
+  CC [M]  mm/zsmalloc.o
+  CC      kernel/utsname_sysctl.o
+  CC      fs/ext4/indirect.o
+  AR      fs/hostfs/built-in.a
+  CC      fs/autofs/waitq.o
+  CC      fs/ext4/inline.o
+  CC      fs/debugfs/inode.o
+  CC      fs/autofs/expire.o
+  AR      fs/proc/built-in.a
+  AR      mm/built-in.a
+  CC      kernel/delayacct.o
+  CC      fs/debugfs/file.o
+  CC      fs/autofs/dev-ioctl.o
+  CC      kernel/taskstats.o
+  CC      fs/ext4/inode.o
+  CC      fs/tracefs/inode.o
+  CC      kernel/tsacct.o
+  CC      fs/pstore/inode.o
+  CC      fs/tracefs/event_inode.o
+  AR      fs/debugfs/built-in.a
+  CC      fs/ext4/ioctl.o
+  AR      fs/autofs/built-in.a
+  CC      kernel/tracepoint.o
+  CC      fs/pstore/platform.o
+  CC      fs/ext4/mballoc.o
+  CC [M]  fs/binfmt_misc.o
+  CC      fs/ext4/migrate.o
+  AR      fs/tracefs/built-in.a
+  CC      kernel/trace/trace_clock.o
+  CC      fs/ext4/mmp.o
+  CC      fs/pstore/pmsg.o
+  CC      kernel/trace/ftrace.o
+  CC      fs/ext4/move_extent.o
+  CC      kernel/irq_work.o
+  CC      fs/pstore/ram.o
+  CC [M]  fs/netfs/buffered_read.o
+  CC      kernel/cpu_pm.o
+  CC      kernel/trace/ring_buffer.o
+  CC      fs/pstore/ram_core.o
+  CC      kernel/bpf/core.o
+  CC [M]  fs/squashfs/block.o
+  CC [M]  fs/netfs/buffered_write.o
+  AR      fs/pstore/built-in.a
+  CC      fs/ext4/namei.o
+  CC      kernel/trace/trace.o
+  CC [M]  fs/squashfs/cache.o
+  CC [M]  fs/netfs/direct_read.o
+  CC      kernel/trace/trace_output.o
+  CC [M]  fs/squashfs/dir.o
+  CC      kernel/bpf/syscall.o
+  CC [M]  fs/netfs/direct_write.o
+  CC [M]  fs/squashfs/export.o
+  CC      kernel/events/core.o
+  CC [M]  fs/exfat/inode.o
+  CC [M]  fs/squashfs/file.o
+  CC [M]  fs/exfat/namei.o
+  CC [M]  fs/netfs/iterator.o
+  CC      fs/ext4/page-io.o
+  CC      kernel/bpf/verifier.o
+  CC [M]  fs/squashfs/fragment.o
+  CC [M]  fs/exfat/dir.o
+  CC [M]  fs/netfs/locking.o
+  CC [M]  fs/squashfs/id.o
+  CC      fs/ext4/readpage.o
+  CC [M]  fs/squashfs/inode.o
+  CC      kernel/trace/trace_seq.o
+  CC [M]  fs/netfs/main.o
+  CC [M]  fs/exfat/super.o
+  CC      kernel/trace/trace_stat.o
+  CC      fs/ext4/resize.o
+  CC [M]  fs/squashfs/namei.o
+  CC      fs/ext4/super.o
+  CC [M]  fs/squashfs/super.o
+  CC      kernel/trace/trace_printk.o
+  CC [M]  fs/exfat/fatent.o
+  CC [M]  fs/netfs/misc.o
+  CC [M]  fs/squashfs/symlink.o
+  CC [M]  fs/netfs/objects.o
+  CC [M]  fs/exfat/cache.o
+  CC      kernel/trace/trace_pid.o
+  CC      kernel/events/ring_buffer.o
+  CC [M]  fs/squashfs/decompressor.o
+  CC [M]  fs/exfat/nls.o
+  CC      kernel/trace/pid_list.o
+  CC [M]  fs/netfs/read_collect.o
+  CC [M]  fs/squashfs/page_actor.o
+  CC      kernel/padata.o
+  CC [M]  fs/exfat/misc.o
+  CC      kernel/trace/trace_sched_switch.o
+  CC      kernel/events/callchain.o
+  CC [M]  fs/squashfs/file_direct.o
+  CC [M]  fs/smb/common/cifs_md4.o
+  CC [M]  fs/netfs/read_pgpriv2.o
+  CC [M]  fs/exfat/file.o
+  CC      kernel/events/hw_breakpoint.o
+  CC [M]  fs/squashfs/decompressor_single.o
+  CC      kernel/trace/trace_functions.o
+  CC [M]  fs/smb/client/trace.o
+  CC [M]  fs/netfs/read_retry.o
+  CC [M]  fs/squashfs/xattr.o
+  CC [M]  fs/exfat/balloc.o
+  CC      kernel/trace/trace_nop.o
+  CC      kernel/events/uprobes.o
+  CC [M]  fs/squashfs/xattr_id.o
+  CC [M]  fs/netfs/read_single.o
+  CC [M]  fs/squashfs/xz_wrapper.o
+  LD [M]  fs/exfat/exfat.o
+  CC      kernel/bpf/inode.o
+  CC      kernel/trace/trace_functions_graph.o
+  CC [M]  fs/netfs/rolling_buffer.o
+  CC [M]  fs/squashfs/zlib_wrapper.o
+  CC      fs/ext4/symlink.o
+  CC [M]  fs/netfs/write_collect.o
+  CC      kernel/trace/fgraph.o
+  AR      kernel/events/built-in.a
+  CC      fs/ext4/sysfs.o
+  LD [M]  fs/squashfs/squashfs.o
+  CC      kernel/jump_label.o
+  CC [M]  fs/smb/client/cifsfs.o
+  CC [M]  fs/netfs/write_issue.o
+  CC      kernel/bpf/helpers.o
+  CC      kernel/trace/blktrace.o
+  CC [M]  fs/fuse/trace.o
+  CC [M]  fs/smb/client/cifs_debug.o
+  CC      fs/ext4/xattr.o
+  CC      kernel/trace/trace_events.o
+  CC [M]  fs/netfs/write_retry.o
+  CC [M]  fs/fuse/dev.o
+  CC      kernel/bpf/tnum.o
+  CC      kernel/context_tracking.o
+  CC [M]  fs/smb/client/connect.o
+  LD [M]  fs/netfs/netfs.o
+  CC      fs/ext4/xattr_hurd.o
+  CC      kernel/trace/trace_export.o
+  CC [M]  fs/fuse/dir.o
+  CC [M]  fs/smb/client/dir.o
+  CC      fs/ext4/xattr_trusted.o
+  CC      kernel/bpf/log.o
+  CC      fs/ext4/xattr_user.o
+  CC [M]  fs/overlayfs/super.o
+  CC      kernel/iomem.o
+  CC      kernel/trace/trace_event_perf.o
+  CC      fs/ext4/fast_commit.o
+  CC [M]  fs/smb/client/file.o
+  CC [M]  fs/fuse/file.o
+  CC      kernel/bpf/token.o
+  CC [M]  fs/udf/balloc.o
+  CC      kernel/trace/trace_events_filter.o
+  CC [M]  fs/overlayfs/namei.o
+  CC      kernel/bpf/liveness.o
+  CC [M]  fs/udf/dir.o
+  CC [M]  fs/xfs/xfs_trace.o
+  CC      fs/ext4/orphan.o
+  CC [M]  fs/overlayfs/util.o
+  CC [M]  fs/udf/file.o
+  CC      kernel/trace/trace_events_trigger.o
+  CC [M]  fs/fuse/inode.o
+  CC      kernel/bpf/bpf_iter.o
+  CC      fs/ext4/acl.o
+  CC [M]  fs/udf/ialloc.o
+  CC [M]  fs/overlayfs/inode.o
+  CC      kernel/trace/trace_eprobe.o
+  CC [M]  fs/smb/client/inode.o
+  CC      kernel/bpf/map_iter.o
+  CC [M]  fs/udf/inode.o
+  CC      fs/ext4/xattr_security.o
+  CC [M]  fs/fuse/control.o
+  CC [M]  fs/overlayfs/file.o
+  AR      fs/ext4/built-in.a
+  CC [M]  fs/overlayfs/dir.o
+  CC      kernel/bpf/task_iter.o
+  CC      kernel/trace/bpf_trace.o
+  CC [M]  fs/fuse/xattr.o
+  CC [M]  fs/xfs/libxfs/xfs_group.o
+  CC [M]  fs/udf/lowlevel.o
+  CC [M]  fs/fuse/acl.o
+  CC [M]  fs/overlayfs/readdir.o
+  CC      kernel/bpf/prog_iter.o
+  CC [M]  fs/udf/namei.o
+  CC [M]  fs/fuse/readdir.o
+  CC [M]  fs/smb/client/link.o
+  CC      kernel/rseq.o
+  CC      kernel/bpf/link_iter.o
+  CC [M]  fs/overlayfs/copy_up.o
+  CC [M]  fs/fuse/ioctl.o
+  CC [M]  fs/udf/partition.o
+  CC      kernel/trace/error_report-traces.o
+  CC      kernel/bpf/hashtab.o
+  CC [M]  fs/xfs/libxfs/xfs_ag.o
+  CC [M]  fs/smb/client/misc.o
+  CC [M]  fs/udf/super.o
+  CC [M]  fs/fuse/iomode.o
+  CC      kernel/trace/power-traces.o
+  CC [M]  fs/overlayfs/export.o
+  CC [M]  fs/fuse/passthrough.o
+  CC [M]  fs/overlayfs/params.o
+  CC [M]  fs/btrfs/super.o
+  CC [M]  fs/smb/client/netmisc.o
+  CC      kernel/trace/rpm-traces.o
+  CC [M]  fs/fuse/backing.o
+  CC [M]  fs/udf/truncate.o
+  CC      kernel/bpf/arraymap.o
+  CC [M]  fs/overlayfs/xattrs.o
+  CC [M]  fs/fuse/sysctl.o
+  CC      kernel/trace/trace_dynevent.o
+  CC [M]  fs/smb/client/smbencrypt.o
+  CC [M]  fs/udf/symlink.o
+  LD [M]  fs/overlayfs/overlay.o
+  CC      kernel/trace/trace_probe.o
+  CC [M]  fs/fuse/dev_uring.o
+  CC [M]  fs/udf/directory.o
+  CC [M]  fs/xfs/libxfs/xfs_ag_resv.o
+  CC [M]  fs/smb/client/transport.o
+  CC      kernel/bpf/percpu_freelist.o
+  CC      kernel/bpf/bpf_lru_list.o
+  CC [M]  fs/udf/misc.o
+  CC [M]  fs/fuse/cuse.o
+  CC      kernel/trace/trace_uprobe.o
+  CC      kernel/bpf/lpm_trie.o
+  GZIP    kernel/config_data.gz
+  CC      kernel/bpf/map_in_map.o
+  CC [M]  fs/udf/udftime.o
+  LD [M]  fs/fuse/fuse.o
+  CC [M]  fs/xfs/libxfs/xfs_alloc.o
+  CC [M]  fs/smb/client/cached_dir.o
+  CC      kernel/configs.o
+  CC [M]  fs/btrfs/ctree.o
+  CC      kernel/bpf/bloom_filter.o
+  CC [M]  fs/udf/unicode.o
+  CC [M]  fs/f2fs/dir.o
+  AR      kernel/trace/built-in.a
+  CC [M]  fs/smb/client/cifs_unicode.o
+  CC      kernel/bpf/local_storage.o
+  LD [M]  fs/udf/udf.o
+  CC [M]  fs/xfs/libxfs/xfs_alloc_btree.o
+  CC [M]  fs/btrfs/extent-tree.o
+  CC [M]  fs/f2fs/file.o
+  CC      kernel/bpf/queue_stack_maps.o
+  CC [M]  fs/smb/client/nterr.o
+  CC [M]  fs/smb/client/cifsencrypt.o
+  CC      kernel/bpf/ringbuf.o
+  CC [M]  fs/f2fs/inode.o
+  CC [M]  fs/efivarfs/inode.o
+  CC [M]  fs/xfs/libxfs/xfs_attr.o
+  CC [M]  fs/smb/client/readdir.o
+  CC [M]  fs/efivarfs/file.o
+  CC      kernel/bpf/bpf_insn_array.o
+  CC [M]  fs/smb/client/ioctl.o
+  CC [M]  fs/efivarfs/super.o
+  CC [M]  fs/efivarfs/vars.o
+  CC      kernel/bpf/bpf_local_storage.o
+  CC [M]  fs/xfs/libxfs/xfs_attr_leaf.o
+  CC [M]  fs/smb/client/sess.o
+  CC [M]  fs/f2fs/namei.o
+  CC [M]  fs/btrfs/print-tree.o
+  LD [M]  fs/efivarfs/efivarfs.o
+  CC [M]  fs/btrfs/root-tree.o
+  CC [M]  fs/f2fs/hash.o
+  CC      kernel/bpf/bpf_task_storage.o
+  CC [M]  fs/xfs/libxfs/xfs_attr_remote.o
+  AR      fs/built-in.a
+  CC [M]  fs/smb/client/export.o
+  CC      kernel/bpf/disasm.o
+  CC [M]  fs/btrfs/dir-item.o
+  CC [M]  fs/btrfs/file-item.o
+  CC [M]  fs/f2fs/super.o
+  CC [M]  fs/xfs/libxfs/xfs_bit.o
+  CC [M]  fs/smb/client/unc.o
+  CC [M]  fs/f2fs/inline.o
+  CC      kernel/bpf/mprog.o
+  CC [M]  fs/smb/client/winucase.o
+  CC [M]  fs/f2fs/checkpoint.o
+  CC [M]  fs/btrfs/inode-item.o
+  CC [M]  fs/xfs/libxfs/xfs_bmap.o
+  CC [M]  fs/smb/client/smb2ops.o
+  CC      kernel/bpf/trampoline.o
+  CC      kernel/bpf/btf.o
+  GEN     fs/smb/client/smb2_mapping_table.c
+  CC      kernel/bpf/memalloc.o
+  CC [M]  fs/btrfs/disk-io.o
+  CC [M]  fs/xfs/libxfs/xfs_bmap_btree.o
+  CC [M]  fs/smb/client/smb2transport.o
+  CC [M]  fs/smb/client/smb2misc.o
+  CC [M]  fs/btrfs/transaction.o
+  CC [M]  fs/xfs/libxfs/xfs_btree.o
+  CC [M]  fs/xfs/libxfs/xfs_btree_staging.o
+  CC      kernel/bpf/rqspinlock.o
+  CC [M]  fs/f2fs/gc.o
+  CC [M]  fs/smb/client/smb2pdu.o
+  CC [M]  fs/smb/client/smb2inode.o
+  CC [M]  fs/btrfs/inode.o
+  CC [M]  fs/f2fs/data.o
+  CC      kernel/bpf/stream.o
+  CC [M]  fs/smb/client/smb2file.o
+  CC      kernel/bpf/arena.o
+  CC [M]  fs/btrfs/file.o
+  CC [M]  fs/xfs/libxfs/xfs_da_btree.o
+  CC [M]  fs/xfs/libxfs/xfs_defer.o
+  CC [M]  fs/xfs/libxfs/xfs_dir2.o
+  CC      kernel/bpf/range_tree.o
+  CC [M]  fs/smb/client/cifsacl.o
+  CC [M]  fs/f2fs/node.o
+  CC      kernel/bpf/dispatcher.o
+  CC [M]  fs/smb/client/fs_context.o
+  CC [M]  fs/btrfs/defrag.o
+  CC      kernel/bpf/devmap.o
+  CC [M]  fs/xfs/libxfs/xfs_dir2_block.o
+  CC [M]  fs/f2fs/segment.o
+  CC [M]  fs/xfs/libxfs/xfs_dir2_data.o
+  CC [M]  fs/btrfs/extent_map.o
+  CC      kernel/bpf/cpumap.o
+  CC [M]  fs/f2fs/recovery.o
+  CC [M]  fs/smb/client/dns_resolve.o
+  CC [M]  fs/btrfs/sysfs.o
+  CC [M]  fs/xfs/libxfs/xfs_dir2_leaf.o
+  CC      kernel/bpf/offload.o
+  CC [M]  fs/f2fs/shrinker.o
+  ASN.1   fs/smb/client/cifs_spnego_negtokeninit.asn1.[ch]
+  CC [M]  fs/smb/client/namespace.o
+  CC [M]  fs/xfs/libxfs/xfs_dir2_node.o
+  CC      kernel/bpf/net_namespace.o
+  CC [M]  fs/btrfs/accessors.o
+  CC [M]  fs/smb/client/reparse.o
+  CC [M]  fs/xfs/libxfs/xfs_dir2_sf.o
+  CC [M]  fs/f2fs/extent_cache.o
+  CC      kernel/bpf/tcx.o
+  CC [M]  fs/smb/client/cifssmb.o
+  CC [M]  fs/btrfs/xattr.o
+  CC [M]  fs/f2fs/sysfs.o
+  CC [M]  fs/btrfs/ordered-data.o
+  CC      kernel/bpf/stackmap.o
+  CC [M]  fs/xfs/libxfs/xfs_dquot_buf.o
+  CC [M]  fs/f2fs/debug.o
+  CC      kernel/bpf/cgroup_iter.o
+  CC [M]  fs/smb/client/smb1debug.o
+  CC [M]  fs/xfs/libxfs/xfs_exchmaps.o
+  CC      kernel/bpf/bpf_cgrp_storage.o
+  CC [M]  fs/btrfs/extent_io.o
+  CC [M]  fs/smb/client/smb1encrypt.o
+  CC [M]  fs/xfs/libxfs/xfs_ialloc.o
+  CC [M]  fs/f2fs/xattr.o
+  CC      kernel/bpf/cgroup.o
+  CC [M]  fs/btrfs/volumes.o
+  CC [M]  fs/xfs/libxfs/xfs_ialloc_btree.o
+  CC [M]  fs/f2fs/acl.o
+  CC      kernel/bpf/reuseport_array.o
+  CC [M]  fs/smb/client/smb1maperror.o
+  CC [M]  fs/btrfs/async-thread.o
+  CC [M]  fs/f2fs/compress.o
+  CC [M]  fs/xfs/libxfs/xfs_iext_tree.o
+  CC [M]  fs/btrfs/ioctl.o
+  CC      kernel/bpf/bpf_struct_ops.o
+  CC [M]  fs/smb/client/smb1misc.o
+  CC [M]  fs/f2fs/iostat.o
+  CC [M]  fs/xfs/libxfs/xfs_inode_fork.o
+  CC [M]  fs/smb/client/smb1ops.o
+  CC [M]  fs/btrfs/locking.o
+  CC      kernel/bpf/cpumask.o
+  CC [M]  fs/btrfs/orphan.o
+  LD [M]  fs/f2fs/f2fs.o
+  CC      kernel/bpf/crypto.o
+  CC [M]  fs/smb/client/smb1session.o
+  CC [M]  fs/xfs/libxfs/xfs_inode_buf.o
+  CC [M]  fs/smb/client/smb1transport.o
+  CC      kernel/bpf/relo_core.o
+  CC [M]  fs/smb/client/smb2maperror.o
+  CC [M]  fs/xfs/libxfs/xfs_inode_util.o
+  CC [M]  fs/btrfs/export.o
+  CC [M]  fs/xfs/libxfs/xfs_log_rlimit.o
+  CC [M]  fs/smb/client/cifs_spnego_negtokeninit.asn1.o
+  CC [M]  fs/btrfs/tree-log.o
+  CC      kernel/bpf/btf_iter.o
+  CC [M]  fs/xfs/libxfs/xfs_metadir.o
+  CC [M]  fs/smb/client/asn1.o
+  CC      kernel/bpf/btf_relocate.o
+  CC [M]  fs/xfs/libxfs/xfs_metafile.o
+  CC [M]  fs/btrfs/free-space-cache.o
+  CC [M]  fs/xfs/libxfs/xfs_parent.o
+  CC [M]  fs/btrfs/zlib.o
+  LD [M]  fs/smb/client/cifs.o
+  CC      kernel/bpf/kmem_cache_iter.o
+  CC [M]  fs/btrfs/lzo.o
+  CC [M]  fs/xfs/libxfs/xfs_rmap.o
+  CC [M]  fs/btrfs/zstd.o
+  CC      kernel/bpf/dmabuf_iter.o
+  CC [M]  fs/xfs/libxfs/xfs_rmap_btree.o
+  CC [M]  fs/xfs/libxfs/xfs_refcount.o
+  CC [M]  fs/btrfs/compression.o
+  AR      kernel/bpf/built-in.a
+  AR      kernel/built-in.a
+  CC [M]  fs/xfs/libxfs/xfs_refcount_btree.o
+  CC [M]  fs/btrfs/delayed-ref.o
+  CC [M]  fs/xfs/libxfs/xfs_rtrefcount_btree.o
+  CC [M]  fs/btrfs/relocation.o
+  CC [M]  fs/xfs/libxfs/xfs_rtrmap_btree.o
+  CC [M]  fs/btrfs/delayed-inode.o
+  CC [M]  fs/xfs/libxfs/xfs_sb.o
+  CC [M]  fs/btrfs/scrub.o
+  CC [M]  fs/xfs/libxfs/xfs_symlink_remote.o
+  CC [M]  fs/btrfs/backref.o
+  CC [M]  fs/btrfs/ulist.o
+  CC [M]  fs/xfs/libxfs/xfs_trans_inode.o
+  CC [M]  fs/btrfs/qgroup.o
+  CC [M]  fs/btrfs/send.o
+  CC [M]  fs/btrfs/dev-replace.o
+  CC [M]  fs/xfs/libxfs/xfs_trans_resv.o
+  CC [M]  fs/btrfs/raid56.o
+  CC [M]  fs/xfs/libxfs/xfs_trans_space.o
+  CC [M]  fs/btrfs/uuid-tree.o
+  CC [M]  fs/xfs/libxfs/xfs_types.o
+  CC [M]  fs/btrfs/props.o
+  CC [M]  fs/btrfs/free-space-tree.o
+  CC [M]  fs/btrfs/tree-checker.o
+  CC [M]  fs/xfs/xfs_aops.o
+  CC [M]  fs/btrfs/space-info.o
+  CC [M]  fs/xfs/xfs_attr_inactive.o
+  CC [M]  fs/btrfs/block-rsv.o
+  CC [M]  fs/xfs/xfs_attr_list.o
+  CC [M]  fs/btrfs/delalloc-space.o
+  CC [M]  fs/xfs/xfs_bmap_util.o
+  CC [M]  fs/xfs/xfs_bio_io.o
+  CC [M]  fs/btrfs/block-group.o
+  CC [M]  fs/xfs/xfs_buf.o
+  CC [M]  fs/xfs/xfs_dahash_test.o
+  CC [M]  fs/xfs/xfs_dir2_readdir.o
+  CC [M]  fs/xfs/xfs_discard.o
+  CC [M]  fs/btrfs/discard.o
+  CC [M]  fs/xfs/xfs_error.o
+  CC [M]  fs/btrfs/reflink.o
+  CC [M]  fs/xfs/xfs_exchrange.o
+  CC [M]  fs/btrfs/subpage.o
+  CC [M]  fs/xfs/xfs_export.o
+  CC [M]  fs/btrfs/tree-mod-log.o
+  CC [M]  fs/xfs/xfs_extent_busy.o
+  CC [M]  fs/btrfs/extent-io-tree.o
+  CC [M]  fs/btrfs/fs.o
+  CC [M]  fs/xfs/xfs_file.o
+  CC [M]  fs/btrfs/messages.o
+  CC [M]  fs/xfs/xfs_filestream.o
+  CC [M]  fs/btrfs/bio.o
+  CC [M]  fs/xfs/xfs_fsmap.o
+  CC [M]  fs/btrfs/lru_cache.o
+  CC [M]  fs/xfs/xfs_fsops.o
+  CC [M]  fs/btrfs/raid-stripe-tree.o
+  CC [M]  fs/xfs/xfs_globals.o
+  CC [M]  fs/btrfs/fiemap.o
+  CC [M]  fs/xfs/xfs_handle.o
+  CC [M]  fs/xfs/xfs_health.o
+  CC [M]  fs/btrfs/direct-io.o
+  CC [M]  fs/xfs/xfs_healthmon.o
+  CC [M]  fs/xfs/xfs_icache.o
+  CC [M]  fs/xfs/xfs_ioctl.o
+  CC [M]  fs/xfs/xfs_iomap.o
+  CC [M]  fs/xfs/xfs_iops.o
+  LD [M]  fs/btrfs/btrfs.o
+  CC [M]  fs/xfs/xfs_inode.o
+  CC [M]  fs/xfs/xfs_itable.o
+  CC [M]  fs/xfs/xfs_iwalk.o
+  CC [M]  fs/xfs/xfs_message.o
+  CC [M]  fs/xfs/xfs_mount.o
+  CC [M]  fs/xfs/xfs_mru_cache.o
+  CC [M]  fs/xfs/xfs_pwork.o
+  CC [M]  fs/xfs/xfs_reflink.o
+  CC [M]  fs/xfs/xfs_stats.o
+  CC [M]  fs/xfs/xfs_super.o
+  CC [M]  fs/xfs/xfs_symlink.o
+  CC [M]  fs/xfs/xfs_sysfs.o
+  CC [M]  fs/xfs/xfs_trans.o
+  CC [M]  fs/xfs/xfs_verify_media.o
+  CC [M]  fs/xfs/xfs_xattr.o
+  CC [M]  fs/xfs/xfs_log.o
+  CC [M]  fs/xfs/xfs_log_cil.o
+  CC [M]  fs/xfs/xfs_bmap_item.o
+  CC [M]  fs/xfs/xfs_buf_item.o
+  CC [M]  fs/xfs/xfs_buf_item_recover.o
+  CC [M]  fs/xfs/xfs_dquot_item_recover.o
+  CC [M]  fs/xfs/xfs_exchmaps_item.o
+  CC [M]  fs/xfs/xfs_extfree_item.o
+  CC [M]  fs/xfs/xfs_attr_item.o
+  CC [M]  fs/xfs/xfs_icreate_item.o
+  CC [M]  fs/xfs/xfs_inode_item.o
+  CC [M]  fs/xfs/xfs_inode_item_recover.o
+  CC [M]  fs/xfs/xfs_iunlink_item.o
+  CC [M]  fs/xfs/xfs_refcount_item.o
+  CC [M]  fs/xfs/xfs_rmap_item.o
+  CC [M]  fs/xfs/xfs_log_recover.o
+  CC [M]  fs/xfs/xfs_trans_ail.o
+  CC [M]  fs/xfs/xfs_trans_buf.o
+  CC [M]  fs/xfs/xfs_sysctl.o
+  CC [M]  fs/xfs/xfs_ioctl32.o
+  LD [M]  fs/xfs/xfs.o
+make[2]: *** [/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux/Makefile:2105: .] Error 2
+make[1]: *** [/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux/Makefile:248: __sub-make] Error 2
+make[1]: Leaving directory '/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux/.output'
+make: *** [Makefile:248: __sub-make] Error 2
+make: Leaving directory '/parentroot/media/ashley/drive2/gt510/kernel-adaptation-gt510wifi/linux'
+error: Bad exit status from /var/tmp/rpm-tmp.8ksrw3 (%build)
+
+
+RPM build errors:
+    Bad exit status from /var/tmp/rpm-tmp.8ksrw3 (%build)
+Messages from sb2:
+ (WARNING)	pahole-version.sh{sh}[683084/-139577024]	Path not found for FD -100, for faccessat()
+# exit 1 (1)
