@@ -1,0 +1,1351 @@
+From e5328941f1237e35d6704b9f3fdd4cb5602f4e24 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
+Date: Fri, 25 Dec 2026 23:02:04 +0000
+Subject: [PATCH 1/5] mfd: max77693: Add support for MAX77849
+
+The MAX77849 companion PMIC found in Samsung MSM8916 devices (e.g. the
+Galaxy Tab A 9.7/8.0 2015) shares the MAX77693 register layout: PMIC ID
+at 0x20, the TOPSYS, charger (0xB0-0xC6) and MUIC (0x25) blocks and their
+interrupt bits are identical. It lacks the flash LED block though, so
+skip that interrupt chip, and only register the charger cell for now as
+its charger needs different current scaling.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ drivers/mfd/Kconfig                 |  3 ++-
+ drivers/mfd/max77693.c              | 38 ++++++++++++++++++++++-------
+ include/linux/mfd/max77693-common.h |  3 ++-
+ 3 files changed, 33 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index f9325bcce1b9..cf29798edd05 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -897,7 +897,8 @@ config MFD_MAX77693
+ 	select REGMAP_I2C
+ 	select REGMAP_IRQ
+ 	help
+-	  Say yes here to add support for Maxim Semiconductor MAX77693.
++	  Say yes here to add support for Maxim Semiconductor MAX77693 and
++	  MAX77849.
+ 	  This is a companion Power Management IC with Flash, Haptic, Charger,
+ 	  and MUIC(Micro USB Interface Controller) controls on chip.
+ 	  This driver provides common support for accessing the device;
+diff --git a/drivers/mfd/max77693.c b/drivers/mfd/max77693.c
+index 1c485a4c3dcf..1671bca6ebc6 100644
+--- a/drivers/mfd/max77693.c
++++ b/drivers/mfd/max77693.c
+@@ -48,6 +48,13 @@ static const struct mfd_cell max77693_devs[] = {
+ 	},
+ };
+ 
++static const struct mfd_cell max77849_devs[] = {
++	{
++		.name = "max77849-charger",
++		.of_compatible = "maxim,max77849-charger",
++	},
++};
++
+ static const struct regmap_config max77693_regmap_config = {
+ 	.reg_bits = 8,
+ 	.val_bits = 8,
+@@ -149,7 +156,9 @@ static int max77693_i2c_probe(struct i2c_client *i2c)
+ {
+ 	const struct i2c_device_id *id = i2c_client_get_device_id(i2c);
+ 	struct max77693_dev *max77693;
++	const struct mfd_cell *cells;
+ 	unsigned int reg_data;
++	int n_cells;
+ 	int ret = 0;
+ 
+ 	max77693 = devm_kzalloc(&i2c->dev,
+@@ -217,13 +226,15 @@ static int max77693_i2c_probe(struct i2c_client *i2c)
+ 		goto err_regmap;
+ 	}
+ 
+-	ret = regmap_add_irq_chip(max77693->regmap, max77693->irq,
+-				IRQF_ONESHOT | IRQF_SHARED, 0,
+-				&max77693_led_irq_chip,
+-				&max77693->irq_data_led);
+-	if (ret) {
+-		dev_err(max77693->dev, "failed to add irq chip: %d\n", ret);
+-		goto err_regmap;
++	if (max77693->type == TYPE_MAX77693) {
++		ret = regmap_add_irq_chip(max77693->regmap, max77693->irq,
++					IRQF_ONESHOT | IRQF_SHARED, 0,
++					&max77693_led_irq_chip,
++					&max77693->irq_data_led);
++		if (ret) {
++			dev_err(max77693->dev, "failed to add irq chip: %d\n", ret);
++			goto err_regmap;
++		}
+ 	}
+ 
+ 	ret = regmap_add_irq_chip(max77693->regmap, max77693->irq,
+@@ -266,8 +277,15 @@ static int max77693_i2c_probe(struct i2c_client *i2c)
+ 
+ 	pm_runtime_set_active(max77693->dev);
+ 
+-	ret = mfd_add_devices(max77693->dev, -1, max77693_devs,
+-			      ARRAY_SIZE(max77693_devs), NULL, 0, NULL);
++	if (max77693->type == TYPE_MAX77849) {
++		cells = max77849_devs;
++		n_cells = ARRAY_SIZE(max77849_devs);
++	} else {
++		cells = max77693_devs;
++		n_cells = ARRAY_SIZE(max77693_devs);
++	}
++
++	ret = mfd_add_devices(max77693->dev, -1, cells, n_cells, NULL, 0, NULL);
+ 	if (ret < 0)
+ 		goto err_mfd;
+ 
+@@ -307,6 +325,7 @@ static void max77693_i2c_remove(struct i2c_client *i2c)
+ 
+ static const struct i2c_device_id max77693_i2c_id[] = {
+ 	{ "max77693", TYPE_MAX77693 },
++	{ "max77849", TYPE_MAX77849 },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, max77693_i2c_id);
+@@ -345,6 +364,7 @@ static const struct dev_pm_ops max77693_pm = {
+ #ifdef CONFIG_OF
+ static const struct of_device_id max77693_dt_match[] = {
+ 	{ .compatible = "maxim,max77693" },
++	{ .compatible = "maxim,max77849" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(of, max77693_dt_match);
+diff --git a/include/linux/mfd/max77693-common.h b/include/linux/mfd/max77693-common.h
+index a5bce099f1ed..2a514f2498e0 100644
+--- a/include/linux/mfd/max77693-common.h
++++ b/include/linux/mfd/max77693-common.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0+ */
+ /*
+- * Common data shared between Maxim 77693 and 77843 drivers
++ * Common data shared between Maxim 77693, 77843 and 77849 drivers
+  *
+  * Copyright (C) 2015 Samsung Electronics
+  */
+@@ -12,6 +12,7 @@ enum max77693_types {
+ 	TYPE_MAX77693_UNKNOWN,
+ 	TYPE_MAX77693,
+ 	TYPE_MAX77843,
++	TYPE_MAX77849,
+ 
+ 	TYPE_MAX77693_NUM,
+ };
+-- 
+2.56.1
+
+
+From fc59d14fbb1dcbad13c1c30914f5c4a09324eeb6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
+Date: Fri, 25 Dec 2026 23:02:05 +0000
+Subject: [PATCH 2/5] dt-bindings: mfd: maxim,max77693: Add MAX77849
+
+Document the MAX77849 companion PMIC, a MAX77693 derivative without the
+LED/flash block, together with its charger, which uses a monitored
+battery and an input current limit for dedicated chargers.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../bindings/mfd/maxim,max77693.yaml          | 28 ++++++++-
+ .../bindings/power/supply/maxim,max77849.yaml | 61 +++++++++++++++++++
+ 2 files changed, 87 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/power/supply/maxim,max77849.yaml
+
+diff --git a/Documentation/devicetree/bindings/mfd/maxim,max77693.yaml b/Documentation/devicetree/bindings/mfd/maxim,max77693.yaml
+index cce273ba4034..6a71e222e799 100644
+--- a/Documentation/devicetree/bindings/mfd/maxim,max77693.yaml
++++ b/Documentation/devicetree/bindings/mfd/maxim,max77693.yaml
+@@ -18,9 +18,14 @@ description: |
+   includes voltage current regulators, charger, LED/flash, haptic motor driver
+   and MicroUSB management IC.
+ 
++  The Maxim MAX77849 is a derivative with the same register layout, without
++  the LED/flash block and with a different charger current scaling.
++
+ properties:
+   compatible:
+-    const: maxim,max77693
++    enum:
++      - maxim,max77693
++      - maxim,max77849
+ 
+   interrupts:
+     maxItems: 1
+@@ -29,7 +34,7 @@ properties:
+     maxItems: 1
+ 
+   charger:
+-    $ref: /schemas/power/supply/maxim,max77693.yaml
++    type: object
+ 
+   led:
+     $ref: /schemas/leds/maxim,max77693.yaml
+@@ -90,6 +95,25 @@ required:
+   - interrupts
+   - reg
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          const: maxim,max77849
++    then:
++      properties:
++        charger:
++          $ref: /schemas/power/supply/maxim,max77849.yaml
++        led: false
++        max77693-muic: false
++        motor-driver: false
++        muic: false
++        regulators: false
++    else:
++      properties:
++        charger:
++          $ref: /schemas/power/supply/maxim,max77693.yaml
++
+ additionalProperties: false
+ 
+ examples:
+diff --git a/Documentation/devicetree/bindings/power/supply/maxim,max77849.yaml b/Documentation/devicetree/bindings/power/supply/maxim,max77849.yaml
+new file mode 100644
+index 000000000000..24771a48e6a4
+--- /dev/null
++++ b/Documentation/devicetree/bindings/power/supply/maxim,max77849.yaml
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/power/supply/maxim,max77849.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Maxim MAX77849 Companion Power Management IC Charger
++
++maintainers:
++  - Michał Szczepaniak <m.szczepaniak.000@gmail.com>
++
++description: |
++  This is a part of device tree bindings for the Maxim MAX77849 companion
++  PMIC.
++
++  See also Documentation/devicetree/bindings/mfd/maxim,max77693.yaml for
++  additional information and example.
++
++allOf:
++  - $ref: power-supply.yaml#
++
++properties:
++  compatible:
++    const: maxim,max77849-charger
++
++  input-current-limit-microamp:
++    description:
++      CHGIN input current limit used for dedicated chargers. Standard USB
++      ports are always limited to 500 mA.
++    minimum: 100000
++    maximum: 3175000
++    default: 500000
++
++  monitored-battery: true
++
++required:
++  - compatible
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pmic@66 {
++            compatible = "maxim,max77849";
++            reg = <0x66>;
++            interrupt-parent = <&tlmm>;
++            interrupts = <12 IRQ_TYPE_LEVEL_LOW>;
++
++            charger {
++                compatible = "maxim,max77849-charger";
++                input-current-limit-microamp = <1800000>;
++                monitored-battery = <&battery>;
++            };
++        };
++    };
+-- 
+2.56.1
+
+
+From 38e3a8595a8c0a6a624bb4a20afb76574599c908 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
+Date: Fri, 25 Dec 2026 23:02:05 +0000
+Subject: [PATCH 3/5] power: supply: Add MAX77849 charger driver
+
+Add a driver for the charger block of the Maxim MAX77849 PMIC.
+
+Charge current, constant voltage and termination current are taken from
+the monitored battery. The input current limit follows the charger type
+detected by the MUIC: standard USB ports are limited to 500 mA, dedicated
+chargers to the limit given in the device tree. Higher limits are ramped
+up in steps and backed off if the input voltage collapses, like the
+vendor driver does.
+
+On shutdown the input current limit is restored to the value the vendor
+driver leaves behind, so the bootloader can keep charging.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ MAINTAINERS                             |   7 +
+ drivers/power/supply/Kconfig            |   9 +
+ drivers/power/supply/Makefile           |   1 +
+ drivers/power/supply/max77849_charger.c | 806 ++++++++++++++++++++++++
+ 4 files changed, 823 insertions(+)
+ create mode 100644 drivers/power/supply/max77849_charger.c
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index c039f02971a4..c5ba8985baaa 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14011,6 +14011,13 @@ F:	Documentation/devicetree/bindings/*/*max77802.yaml
+ F:	drivers/regulator/max77802-regulator.c
+ F:	include/dt-bindings/*/*max77802.h
+ 
++MAXIM MAX77849 BATTERY CHARGER DRIVER
++M:	Michał Szczepaniak <m.szczepaniak.000@gmail.com>
++L:	linux-pm@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/power/supply/maxim,max77849.yaml
++F:	drivers/power/supply/max77849_charger.c
++
+ MAXIM MAX77976 BATTERY CHARGER
+ M:	Luca Ceresoli <luca@lucaceresoli.net>
+ S:	Supported
+diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+index c84db0624c18..7e43fc94739e 100644
+--- a/drivers/power/supply/Kconfig
++++ b/drivers/power/supply/Kconfig
+@@ -573,6 +573,15 @@ config CHARGER_MAX77693
+ 	help
+ 	  Say Y to enable support for the Maxim MAX77693 battery charger.
+ 
++config CHARGER_MAX77849
++	tristate "Maxim MAX77849 battery charger driver"
++	depends on MFD_MAX77693
++	help
++	  Say Y to enable support for the battery charger of the Maxim
++	  MAX77849 companion PMIC, found in some Samsung MSM8916 devices.
++
++	  If built as a module, it will be called max77849_charger.
++
+ config CHARGER_MAX77976
+ 	tristate "Maxim MAX77976 battery charger driver"
+ 	depends on I2C
+diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
+index 5b1b00860b83..df88ec736fac 100644
+--- a/drivers/power/supply/Makefile
++++ b/drivers/power/supply/Makefile
+@@ -79,6 +79,7 @@ obj-$(CONFIG_CHARGER_MAX14577)	+= max14577_charger.o
+ obj-$(CONFIG_CHARGER_DETECTOR_MAX14656)	+= max14656_charger_detector.o
+ obj-$(CONFIG_CHARGER_MAX77650)	+= max77650-charger.o
+ obj-$(CONFIG_CHARGER_MAX77693)	+= max77693_charger.o
++obj-$(CONFIG_CHARGER_MAX77849)	+= max77849_charger.o
+ obj-$(CONFIG_CHARGER_MAX77976)	+= max77976_charger.o
+ obj-$(CONFIG_CHARGER_MAX8997)	+= max8997_charger.o
+ obj-$(CONFIG_CHARGER_MAX8998)	+= max8998_charger.o
+diff --git a/drivers/power/supply/max77849_charger.c b/drivers/power/supply/max77849_charger.c
+new file mode 100644
+index 000000000000..e6dfb621f587
+--- /dev/null
++++ b/drivers/power/supply/max77849_charger.c
+@@ -0,0 +1,806 @@
++// SPDX-License-Identifier: GPL-2.0+
++//
++// max77849_charger.c - Battery charger driver for the Maxim MAX77849
++//
++// Based on max77693_charger.c and the Samsung vendor driver.
++
++#include <linux/devm-helpers.h>
++#include <linux/delay.h>
++#include <linux/interrupt.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/platform_device.h>
++#include <linux/power_supply.h>
++#include <linux/regmap.h>
++#include <linux/workqueue.h>
++#include <linux/mfd/max77693-common.h>
++#include <linux/mfd/max77693-private.h>
++
++#define MAX77849_CHG_INT_OK_BATP_MASK		BIT(2)
++
++#define MAX77849_CHGIN_DTLS_UVLO_MAX		0x1
++
++#define MAX77849_CC_STEP_UA			40000
++#define MAX77849_CC_MAX_UA			(CHG_CNFG_02_CC_MASK * MAX77849_CC_STEP_UA)
++
++#define MAX77849_ILIM_STEP_UA			25000
++#define MAX77849_ILIM_MIN_UA			100000
++#define MAX77849_ILIM_MAX_UA			(CHG_CNFG_09_CHGIN_ILIM_MASK * MAX77849_ILIM_STEP_UA)
++#define MAX77849_ILIM_SAFE_UA			500000
++#define MAX77849_ILIM_CDP_UA			1000000
++#define MAX77849_ILIM_SHUTDOWN_UA		625000
++#define MAX77849_ILIM_RAMP_STEP_UA		100000
++#define MAX77849_ILIM_RAMP_DELAY_MS		20
++#define MAX77849_ILIM_BACKOFF_UA		300000
++
++#define MAX77849_TOITH_MIN_UA			100000
++#define MAX77849_TOITH_MAX_UA			350000
++#define MAX77849_TOP_OFF_TIMER_MIN		30
++#define MAX77849_CHGRSTRT_150MV			0x1
++#define MAX77849_B2SOVRC_MAX			0x7
++
++#define MAX77849_DEFAULT_CC_UA			500000
++#define MAX77849_DEFAULT_CV_UV			4200000
++#define MAX77849_DEFAULT_TERM_UA		200000
++
++#define MAX77849_CABLE_DEBOUNCE_MS		100
++
++enum max77849_muic_chgtyp {
++	MAX77849_CHGTYP_NONE,
++	MAX77849_CHGTYP_USB,
++	MAX77849_CHGTYP_CDP,
++	MAX77849_CHGTYP_DCP,
++	MAX77849_CHGTYP_500MA,
++	MAX77849_CHGTYP_1A,
++	MAX77849_CHGTYP_SPECIAL,
++	MAX77849_CHGTYP_DEAD_BATTERY,
++};
++
++struct max77849_charger {
++	struct device *dev;
++	struct regmap *regmap;
++	struct regmap *regmap_muic;
++	struct power_supply *psy;
++	struct delayed_work cable_work;
++	struct mutex lock;
++
++	enum power_supply_usb_type usb_type;
++	unsigned int ilim_dcp;
++	unsigned int ilim_ceiling;
++
++	unsigned int cc_max;
++	unsigned int cv_max;
++	unsigned int term_current;
++};
++
++static const char * const max77849_charger_model = "MAX77849";
++static const char * const max77849_charger_manufacturer = "Maxim Integrated";
++
++static int max77849_get_status(struct max77849_charger *chg, int *val)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap, MAX77693_CHG_REG_CHG_DETAILS_01, &data);
++	if (ret)
++		return ret;
++
++	switch ((data & CHG_DETAILS_01_CHG_MASK) >> CHG_DETAILS_01_CHG_SHIFT) {
++	case MAX77693_CHARGING_PREQUALIFICATION:
++	case MAX77693_CHARGING_FAST_CONST_CURRENT:
++	case MAX77693_CHARGING_FAST_CONST_VOLTAGE:
++	case MAX77693_CHARGING_TOP_OFF:
++	case MAX77693_CHARGING_HIGH_TEMP:
++		*val = POWER_SUPPLY_STATUS_CHARGING;
++		break;
++	case MAX77693_CHARGING_DONE:
++		*val = POWER_SUPPLY_STATUS_FULL;
++		break;
++	case MAX77693_CHARGING_TIMER_EXPIRED:
++	case MAX77693_CHARGING_THERMISTOR_SUSPEND:
++		*val = POWER_SUPPLY_STATUS_NOT_CHARGING;
++		break;
++	case MAX77693_CHARGING_OFF:
++	case MAX77693_CHARGING_OVER_TEMP:
++	case MAX77693_CHARGING_WATCHDOG_EXPIRED:
++		*val = POWER_SUPPLY_STATUS_DISCHARGING;
++		break;
++	default:
++		*val = POWER_SUPPLY_STATUS_UNKNOWN;
++		break;
++	}
++
++	return 0;
++}
++
++static int max77849_get_charge_type(struct max77849_charger *chg, int *val)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap, MAX77693_CHG_REG_CHG_DETAILS_01, &data);
++	if (ret)
++		return ret;
++
++	switch ((data & CHG_DETAILS_01_CHG_MASK) >> CHG_DETAILS_01_CHG_SHIFT) {
++	case MAX77693_CHARGING_PREQUALIFICATION:
++	case MAX77693_CHARGING_TOP_OFF:
++		*val = POWER_SUPPLY_CHARGE_TYPE_TRICKLE;
++		break;
++	case MAX77693_CHARGING_FAST_CONST_CURRENT:
++	case MAX77693_CHARGING_FAST_CONST_VOLTAGE:
++	case MAX77693_CHARGING_HIGH_TEMP:
++		*val = POWER_SUPPLY_CHARGE_TYPE_FAST;
++		break;
++	case MAX77693_CHARGING_DONE:
++	case MAX77693_CHARGING_TIMER_EXPIRED:
++	case MAX77693_CHARGING_THERMISTOR_SUSPEND:
++	case MAX77693_CHARGING_OFF:
++	case MAX77693_CHARGING_OVER_TEMP:
++	case MAX77693_CHARGING_WATCHDOG_EXPIRED:
++		*val = POWER_SUPPLY_CHARGE_TYPE_NONE;
++		break;
++	default:
++		*val = POWER_SUPPLY_CHARGE_TYPE_UNKNOWN;
++		break;
++	}
++
++	return 0;
++}
++
++static int max77849_get_health(struct max77849_charger *chg, int *val)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap, MAX77693_CHG_REG_CHG_DETAILS_01, &data);
++	if (ret)
++		return ret;
++
++	switch ((data & CHG_DETAILS_01_BAT_MASK) >> CHG_DETAILS_01_BAT_SHIFT) {
++	case MAX77693_BATTERY_NOBAT:
++		*val = POWER_SUPPLY_HEALTH_UNSPEC_FAILURE;
++		break;
++	case MAX77693_BATTERY_PREQUALIFICATION:
++	case MAX77693_BATTERY_GOOD:
++	case MAX77693_BATTERY_LOWVOLTAGE:
++		*val = POWER_SUPPLY_HEALTH_GOOD;
++		break;
++	case MAX77693_BATTERY_TIMER_EXPIRED:
++		*val = POWER_SUPPLY_HEALTH_DEAD;
++		break;
++	case MAX77693_BATTERY_OVERVOLTAGE:
++		*val = POWER_SUPPLY_HEALTH_OVERVOLTAGE;
++		break;
++	case MAX77693_BATTERY_OVERCURRENT:
++		*val = POWER_SUPPLY_HEALTH_OVERCURRENT;
++		break;
++	default:
++		*val = POWER_SUPPLY_HEALTH_UNKNOWN;
++		break;
++	}
++
++	return 0;
++}
++
++static int max77849_get_int_ok(struct max77849_charger *chg, unsigned int mask,
++			       int *val)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap, MAX77693_CHG_REG_CHG_INT_OK, &data);
++	if (ret)
++		return ret;
++
++	*val = !!(data & mask);
++
++	return 0;
++}
++
++static int max77849_chgin_collapsed(struct max77849_charger *chg, bool *collapsed)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap, MAX77693_CHG_REG_CHG_DETAILS_00, &data);
++	if (ret)
++		return ret;
++
++	data = (data & CHG_DETAILS_00_CHGIN_MASK) >> CHG_DETAILS_00_CHGIN_SHIFT;
++	*collapsed = data <= MAX77849_CHGIN_DTLS_UVLO_MAX;
++
++	return 0;
++}
++
++static int max77849_get_input_current(struct max77849_charger *chg, int *val)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_09, &data);
++	if (ret)
++		return ret;
++
++	*val = (data & CHG_CNFG_09_CHGIN_ILIM_MASK) * MAX77849_ILIM_STEP_UA;
++
++	return 0;
++}
++
++static int max77849_set_input_current(struct max77849_charger *chg,
++				      unsigned int ua)
++{
++	ua = clamp(ua, MAX77849_ILIM_MIN_UA, MAX77849_ILIM_MAX_UA);
++
++	return regmap_update_bits(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_09,
++				  CHG_CNFG_09_CHGIN_ILIM_MASK,
++				  ua / MAX77849_ILIM_STEP_UA);
++}
++
++static int max77849_get_charge_current(struct max77849_charger *chg, int *val)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_02, &data);
++	if (ret)
++		return ret;
++
++	*val = (data & CHG_CNFG_02_CC_MASK) * MAX77849_CC_STEP_UA;
++
++	return 0;
++}
++
++static int max77849_set_charge_current(struct max77849_charger *chg,
++				       unsigned int ua)
++{
++	ua = min(ua, chg->cc_max);
++
++	return regmap_update_bits(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_02,
++				  CHG_CNFG_02_CC_MASK,
++				  ua / MAX77849_CC_STEP_UA);
++}
++
++/*
++ * 0x00 - 0x05: 4.425 V - 4.550 V
++ * 0x06 - 0x1b: 3.800 V - 4.325 V
++ * 0x1c:        4.340 V
++ * 0x1d - 0x1f: 4.350 V - 4.400 V
++ */
++static int max77849_get_constant_volt(struct max77849_charger *chg, int *val)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_04, &data);
++	if (ret)
++		return ret;
++
++	data = (data & CHG_CNFG_04_CHGCVPRM_MASK) >> CHG_CNFG_04_CHGCVPRM_SHIFT;
++
++	if (data <= 0x05)
++		*val = 4425000 + data * 25000;
++	else if (data <= 0x1b)
++		*val = 3650000 + data * 25000;
++	else if (data == 0x1c)
++		*val = 4340000;
++	else
++		*val = 4350000 + (data - 0x1d) * 25000;
++
++	return 0;
++}
++
++static int max77849_set_constant_volt(struct max77849_charger *chg,
++				      unsigned int uv)
++{
++	unsigned int data;
++
++	uv = min(uv, chg->cv_max);
++
++	if (uv >= 3800000 && uv < 4340000)
++		data = (uv - 3650000) / 25000;
++	else if (uv >= 4340000 && uv < 4350000)
++		data = 0x1c;
++	else if (uv >= 4350000 && uv < 4425000)
++		data = 0x1d + (uv - 4350000) / 25000;
++	else if (uv >= 4425000 && uv <= 4550000)
++		data = (uv - 4425000) / 25000;
++	else
++		return -EINVAL;
++
++	return regmap_update_bits(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_04,
++				  CHG_CNFG_04_CHGCVPRM_MASK,
++				  data << CHG_CNFG_04_CHGCVPRM_SHIFT);
++}
++
++static int max77849_set_top_off(struct max77849_charger *chg, unsigned int ua,
++				unsigned int minutes)
++{
++	unsigned int data;
++
++	ua = clamp(ua, MAX77849_TOITH_MIN_UA, MAX77849_TOITH_MAX_UA);
++
++	if (ua <= 200000)
++		data = (ua - 100000) / 25000;
++	else
++		data = ua / 50000;
++
++	data <<= CHG_CNFG_03_TOITH_SHIFT;
++	data |= (minutes / 10) << CHG_CNFG_03_TOTIME_SHIFT;
++
++	return regmap_update_bits(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_03,
++				  CHG_CNFG_03_TOITH_MASK | CHG_CNFG_03_TOTIME_MASK,
++				  data);
++}
++
++static int max77849_reg_init(struct max77849_charger *chg)
++{
++	int ret;
++
++	ret = regmap_update_bits(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_06,
++				 CHG_CNFG_06_CHGPROT_MASK,
++				 CHG_CNFG_06_CHGPROT_MASK);
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_01,
++				 CHG_CNFG_01_FCHGTIME_MASK | CHG_CNFG_01_CHGRSTRT_MASK,
++				 MAX77849_CHGRSTRT_150MV << CHG_CNFG_01_CHGRSTRT_SHIFT);
++	if (ret)
++		return ret;
++
++	ret = max77849_set_charge_current(chg, chg->cc_max);
++	if (ret)
++		return ret;
++
++	ret = max77849_set_top_off(chg, chg->term_current,
++				   MAX77849_TOP_OFF_TIMER_MIN);
++	if (ret)
++		return ret;
++
++	ret = max77849_set_constant_volt(chg, chg->cv_max);
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_12,
++				 CHG_CNFG_12_B2SOVRC_MASK,
++				 MAX77849_B2SOVRC_MAX << CHG_CNFG_12_B2SOVRC_SHIFT);
++	if (ret)
++		return ret;
++
++	return regmap_update_bits(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_00,
++				  CHG_CNFG_00_CHG_MASK | CHG_CNFG_00_BUCK_MASK,
++				  CHG_CNFG_00_CHG_MASK | CHG_CNFG_00_BUCK_MASK);
++}
++
++static int max77849_ensure_unlocked(struct max77849_charger *chg)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap, MAX77693_CHG_REG_CHG_CNFG_06, &data);
++	if (ret)
++		return ret;
++
++	if ((data & CHG_CNFG_06_CHGPROT_MASK) == CHG_CNFG_06_CHGPROT_MASK)
++		return 0;
++
++	dev_warn(chg->dev, "charger settings got locked, reinitializing\n");
++
++	return max77849_reg_init(chg);
++}
++
++static int max77849_read_chgtyp(struct max77849_charger *chg,
++				unsigned int *chgtyp)
++{
++	unsigned int data;
++	int ret;
++
++	ret = regmap_read(chg->regmap_muic, MAX77693_MUIC_REG_STATUS2, &data);
++	if (ret)
++		return ret;
++
++	if (data & MAX77693_STATUS2_CHGDETRUN_MASK)
++		*chgtyp = MAX77849_CHGTYP_NONE;
++	else
++		*chgtyp = (data & MAX77693_STATUS2_CHGTYP_MASK) >>
++			  MAX77693_STATUS2_CHGTYP_SHIFT;
++
++	return 0;
++}
++
++static unsigned int max77849_chgtyp_to_ilim(struct max77849_charger *chg,
++					    unsigned int chgtyp)
++{
++	switch (chgtyp) {
++	case MAX77849_CHGTYP_USB:
++		chg->usb_type = POWER_SUPPLY_USB_TYPE_SDP;
++		return MAX77849_ILIM_SAFE_UA;
++	case MAX77849_CHGTYP_CDP:
++		chg->usb_type = POWER_SUPPLY_USB_TYPE_CDP;
++		return min(MAX77849_ILIM_CDP_UA, chg->ilim_dcp);
++	case MAX77849_CHGTYP_DCP:
++		chg->usb_type = POWER_SUPPLY_USB_TYPE_DCP;
++		return chg->ilim_dcp;
++	case MAX77849_CHGTYP_500MA:
++		chg->usb_type = POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID;
++		return MAX77849_ILIM_SAFE_UA;
++	case MAX77849_CHGTYP_1A:
++		chg->usb_type = POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID;
++		return min(1000000U, chg->ilim_dcp);
++	default:
++		chg->usb_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
++		return MAX77849_ILIM_SAFE_UA;
++	}
++}
++
++static int max77849_ramp_input_current(struct max77849_charger *chg,
++				       unsigned int target)
++{
++	unsigned int cur;
++	bool collapsed;
++	int val, ret;
++
++	ret = max77849_get_input_current(chg, &val);
++	if (ret)
++		return ret;
++
++	cur = val;
++	if (target <= MAX77849_ILIM_SAFE_UA || cur >= target)
++		return max77849_set_input_current(chg, target);
++
++	cur = max(cur, MAX77849_ILIM_SAFE_UA);
++
++	while (cur < target) {
++		cur = min(cur + MAX77849_ILIM_RAMP_STEP_UA, target);
++
++		ret = max77849_set_input_current(chg, cur);
++		if (ret)
++			return ret;
++
++		msleep(MAX77849_ILIM_RAMP_DELAY_MS);
++
++		ret = max77849_chgin_collapsed(chg, &collapsed);
++		if (ret)
++			return ret;
++
++		if (collapsed) {
++			cur = cur > MAX77849_ILIM_SAFE_UA + MAX77849_ILIM_BACKOFF_UA ?
++			      cur - MAX77849_ILIM_BACKOFF_UA : MAX77849_ILIM_SAFE_UA;
++			chg->ilim_ceiling = cur;
++			dev_info(chg->dev, "input collapsed, limiting to %u uA\n",
++				 cur);
++			return max77849_set_input_current(chg, cur);
++		}
++	}
++
++	return 0;
++}
++
++static void max77849_cable_work(struct work_struct *work)
++{
++	struct max77849_charger *chg = container_of(to_delayed_work(work),
++						    struct max77849_charger,
++						    cable_work);
++	unsigned int chgtyp, target;
++	int online, ret;
++
++	mutex_lock(&chg->lock);
++
++	ret = max77849_get_int_ok(chg, CHG_INT_OK_CHGIN_MASK, &online);
++	if (ret)
++		goto out;
++
++	ret = max77849_read_chgtyp(chg, &chgtyp);
++	if (ret)
++		goto out;
++
++	if (!online) {
++		chg->usb_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
++		if (chgtyp == MAX77849_CHGTYP_NONE)
++			chg->ilim_ceiling = MAX77849_ILIM_MAX_UA;
++		ret = max77849_set_input_current(chg, MAX77849_ILIM_SAFE_UA);
++		goto out;
++	}
++
++	ret = max77849_ensure_unlocked(chg);
++	if (ret)
++		goto out;
++
++	target = min(max77849_chgtyp_to_ilim(chg, chgtyp), chg->ilim_ceiling);
++	ret = max77849_ramp_input_current(chg, target);
++
++out:
++	mutex_unlock(&chg->lock);
++
++	if (ret)
++		dev_err(chg->dev, "failed to update charger setup: %d\n", ret);
++
++	power_supply_changed(chg->psy);
++}
++
++static irqreturn_t max77849_cable_irq(int irq, void *data)
++{
++	struct max77849_charger *chg = data;
++
++	mod_delayed_work(system_wq, &chg->cable_work,
++			 msecs_to_jiffies(MAX77849_CABLE_DEBOUNCE_MS));
++
++	return IRQ_HANDLED;
++}
++
++static irqreturn_t max77849_chg_irq(int irq, void *data)
++{
++	struct max77849_charger *chg = data;
++
++	power_supply_changed(chg->psy);
++
++	return IRQ_HANDLED;
++}
++
++static enum power_supply_property max77849_charger_props[] = {
++	POWER_SUPPLY_PROP_STATUS,
++	POWER_SUPPLY_PROP_CHARGE_TYPE,
++	POWER_SUPPLY_PROP_HEALTH,
++	POWER_SUPPLY_PROP_PRESENT,
++	POWER_SUPPLY_PROP_ONLINE,
++	POWER_SUPPLY_PROP_USB_TYPE,
++	POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
++	POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT,
++	POWER_SUPPLY_PROP_MODEL_NAME,
++	POWER_SUPPLY_PROP_MANUFACTURER,
++};
++
++static int max77849_charger_get_property(struct power_supply *psy,
++					 enum power_supply_property psp,
++					 union power_supply_propval *val)
++{
++	struct max77849_charger *chg = power_supply_get_drvdata(psy);
++
++	switch (psp) {
++	case POWER_SUPPLY_PROP_STATUS:
++		return max77849_get_status(chg, &val->intval);
++	case POWER_SUPPLY_PROP_CHARGE_TYPE:
++		return max77849_get_charge_type(chg, &val->intval);
++	case POWER_SUPPLY_PROP_HEALTH:
++		return max77849_get_health(chg, &val->intval);
++	case POWER_SUPPLY_PROP_PRESENT:
++		return max77849_get_int_ok(chg, MAX77849_CHG_INT_OK_BATP_MASK,
++					   &val->intval);
++	case POWER_SUPPLY_PROP_ONLINE:
++		return max77849_get_int_ok(chg, CHG_INT_OK_CHGIN_MASK,
++					   &val->intval);
++	case POWER_SUPPLY_PROP_USB_TYPE:
++		val->intval = chg->usb_type;
++		return 0;
++	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
++		return max77849_get_input_current(chg, &val->intval);
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
++		return max77849_get_charge_current(chg, &val->intval);
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX:
++		val->intval = chg->cc_max;
++		return 0;
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
++		return max77849_get_constant_volt(chg, &val->intval);
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
++		val->intval = chg->cv_max;
++		return 0;
++	case POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT:
++		val->intval = chg->term_current;
++		return 0;
++	case POWER_SUPPLY_PROP_MODEL_NAME:
++		val->strval = max77849_charger_model;
++		return 0;
++	case POWER_SUPPLY_PROP_MANUFACTURER:
++		val->strval = max77849_charger_manufacturer;
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int max77849_charger_set_property(struct power_supply *psy,
++					 enum power_supply_property psp,
++					 const union power_supply_propval *val)
++{
++	struct max77849_charger *chg = power_supply_get_drvdata(psy);
++	int ret;
++
++	if (val->intval < 0)
++		return -EINVAL;
++
++	mutex_lock(&chg->lock);
++
++	switch (psp) {
++	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
++		ret = max77849_set_input_current(chg, val->intval);
++		break;
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
++		ret = max77849_set_charge_current(chg, val->intval);
++		break;
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
++		ret = max77849_set_constant_volt(chg, val->intval);
++		break;
++	default:
++		ret = -EINVAL;
++		break;
++	}
++
++	mutex_unlock(&chg->lock);
++
++	return ret;
++}
++
++static int max77849_charger_property_is_writeable(struct power_supply *psy,
++						  enum power_supply_property psp)
++{
++	switch (psp) {
++	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
++		return 1;
++	default:
++		return 0;
++	}
++}
++
++static const struct power_supply_desc max77849_charger_desc = {
++	.name			= "max77849-charger",
++	.type			= POWER_SUPPLY_TYPE_USB,
++	.usb_types		= BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) |
++				  BIT(POWER_SUPPLY_USB_TYPE_SDP) |
++				  BIT(POWER_SUPPLY_USB_TYPE_CDP) |
++				  BIT(POWER_SUPPLY_USB_TYPE_DCP) |
++				  BIT(POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID),
++	.properties		= max77849_charger_props,
++	.num_properties		= ARRAY_SIZE(max77849_charger_props),
++	.get_property		= max77849_charger_get_property,
++	.set_property		= max77849_charger_set_property,
++	.property_is_writeable	= max77849_charger_property_is_writeable,
++};
++
++static void max77849_charger_get_battery_info(struct max77849_charger *chg)
++{
++	struct power_supply_battery_info *info;
++
++	chg->cc_max = MAX77849_DEFAULT_CC_UA;
++	chg->cv_max = MAX77849_DEFAULT_CV_UV;
++	chg->term_current = MAX77849_DEFAULT_TERM_UA;
++
++	if (power_supply_get_battery_info(chg->psy, &info)) {
++		dev_warn(chg->dev, "no battery info, using conservative defaults\n");
++		return;
++	}
++
++	if (info->constant_charge_current_max_ua > 0)
++		chg->cc_max = min_t(unsigned int,
++				    info->constant_charge_current_max_ua,
++				    MAX77849_CC_MAX_UA);
++	if (info->constant_charge_voltage_max_uv > 0)
++		chg->cv_max = info->constant_charge_voltage_max_uv;
++	if (info->charge_term_current_ua > 0)
++		chg->term_current = info->charge_term_current_ua;
++}
++
++static int max77849_charger_request_irq(struct max77849_charger *chg,
++					struct regmap_irq_chip_data *data,
++					int hwirq, irq_handler_t handler,
++					const char *name)
++{
++	int virq;
++
++	virq = regmap_irq_get_virq(data, hwirq);
++	if (virq <= 0)
++		return dev_err_probe(chg->dev, -EINVAL,
++				     "failed to get %s irq\n", name);
++
++	return devm_request_threaded_irq(chg->dev, virq, NULL, handler,
++					 IRQF_ONESHOT, name, chg);
++}
++
++static int max77849_charger_probe(struct platform_device *pdev)
++{
++	struct max77693_dev *max77693 = dev_get_drvdata(pdev->dev.parent);
++	struct power_supply_config psy_cfg = {};
++	struct device *dev = &pdev->dev;
++	struct max77849_charger *chg;
++	int ret;
++
++	chg = devm_kzalloc(dev, sizeof(*chg), GFP_KERNEL);
++	if (!chg)
++		return -ENOMEM;
++
++	platform_set_drvdata(pdev, chg);
++	chg->dev = dev;
++	chg->regmap = max77693->regmap;
++	chg->regmap_muic = max77693->regmap_muic;
++	chg->usb_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
++	chg->ilim_ceiling = MAX77849_ILIM_MAX_UA;
++
++	ret = devm_mutex_init(dev, &chg->lock);
++	if (ret)
++		return ret;
++
++	if (device_property_read_u32(dev, "input-current-limit-microamp",
++				     &chg->ilim_dcp))
++		chg->ilim_dcp = MAX77849_ILIM_SAFE_UA;
++	chg->ilim_dcp = clamp(chg->ilim_dcp, MAX77849_ILIM_MIN_UA,
++			      MAX77849_ILIM_MAX_UA);
++
++	psy_cfg.drv_data = chg;
++	psy_cfg.fwnode = dev_fwnode(dev);
++
++	chg->psy = devm_power_supply_register(dev, &max77849_charger_desc,
++					      &psy_cfg);
++	if (IS_ERR(chg->psy))
++		return dev_err_probe(dev, PTR_ERR(chg->psy),
++				     "failed to register power supply\n");
++
++	max77849_charger_get_battery_info(chg);
++
++	ret = max77849_reg_init(chg);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize charger\n");
++
++	ret = devm_delayed_work_autocancel(dev, &chg->cable_work,
++					   max77849_cable_work);
++	if (ret)
++		return ret;
++
++	ret = max77849_charger_request_irq(chg, max77693->irq_data_chg,
++					   MAX77693_CHG_IRQ_CHGIN_I - MAX77693_CHG_IRQ_BYP_I,
++					   max77849_cable_irq, "max77849-chgin");
++	if (ret)
++		return ret;
++
++	ret = max77849_charger_request_irq(chg, max77693->irq_data_chg,
++					   MAX77693_CHG_IRQ_CHG_I - MAX77693_CHG_IRQ_BYP_I,
++					   max77849_chg_irq, "max77849-chg");
++	if (ret)
++		return ret;
++
++	ret = max77849_charger_request_irq(chg, max77693->irq_data_muic,
++					   MAX77693_MUIC_IRQ_INT2_CHGTYP,
++					   max77849_cable_irq, "max77849-chgtyp");
++	if (ret)
++		return ret;
++
++	mod_delayed_work(system_wq, &chg->cable_work, 0);
++
++	return 0;
++}
++
++static void max77849_charger_shutdown(struct platform_device *pdev)
++{
++	struct max77849_charger *chg = platform_get_drvdata(pdev);
++
++	disable_delayed_work_sync(&chg->cable_work);
++
++	mutex_lock(&chg->lock);
++	max77849_set_input_current(chg, MAX77849_ILIM_SHUTDOWN_UA);
++	mutex_unlock(&chg->lock);
++}
++
++static const struct platform_device_id max77849_charger_id[] = {
++	{ .name = "max77849-charger" },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, max77849_charger_id);
++
++static struct platform_driver max77849_charger_driver = {
++	.driver = {
++		.name	= "max77849-charger",
++	},
++	.probe		= max77849_charger_probe,
++	.shutdown	= max77849_charger_shutdown,
++	.id_table	= max77849_charger_id,
++};
++module_platform_driver(max77849_charger_driver);
++
++MODULE_DESCRIPTION("Maxim MAX77849 charger driver");
++MODULE_LICENSE("GPL");
+-- 
+2.56.1
+
+
+From 81aa8ba4cf5b36128b67ba0de3e44bbe02f8fcb0 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
+Date: Fri, 25 Dec 2026 23:02:05 +0000
+Subject: [PATCH 4/5] arm64: dts: qcom: msm8916-samsung-gt5: Add MAX77849
+ charger
+
+The MAX77849 PMIC sits on BLSP I2C1 (GPIO 2/3) with its interrupt on
+GPIO 12. Describe it along with its charger and link it to the fuel
+gauge. Battery and input current limits are taken from the vendor
+device trees of gt510 and gt58.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../dts/qcom/msm8916-samsung-gt5-common.dtsi  | 35 +++++++++++++++++++
+ .../boot/dts/qcom/msm8916-samsung-gt510.dts   | 12 +++++++
+ .../boot/dts/qcom/msm8916-samsung-gt58.dts    | 12 +++++++
+ 3 files changed, 59 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
+index 3e5b03237e2c..1a911c1714d4 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
+@@ -68,6 +68,24 @@ hall-sensor-switch {
+ 	};
+ };
+ 
++&blsp_i2c1 {
++	status = "okay";
++
++	pmic@66 {
++		compatible = "maxim,max77849";
++		reg = <0x66>;
++
++		interrupts-extended = <&tlmm 12 IRQ_TYPE_LEVEL_LOW>;
++
++		pinctrl-0 = <&pmic_int_default &ovp_en_default>;
++		pinctrl-names = "default";
++
++		max77849_charger: charger {
++			compatible = "maxim,max77849-charger";
++		};
++	};
++};
++
+ &blsp_i2c2 {
+ 	status = "okay";
+ 
+@@ -110,6 +128,8 @@ fuelgauge@36 {
+ 		interrupt-parent = <&tlmm>;
+ 		interrupts = <121 IRQ_TYPE_EDGE_FALLING>;
+ 
++		power-supplies = <&max77849_charger>;
++
+ 		pinctrl-0 = <&fuelgauge_int_default>;
+ 		pinctrl-names = "default";
+ 	};
+@@ -278,6 +298,21 @@ jack_default: jack-default-state {
+ 		bias-disable;
+ 	};
+ 
++	ovp_en_default: ovp-en-default-state {
++		pins = "gpio102";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++		output-low;
++	};
++
++	pmic_int_default: pmic-int-default-state {
++		pins = "gpio12";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
+ 	sdc2_cd_default: sdc2-cd-default-state {
+ 		pins = "gpio38";
+ 		function = "gpio";
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dts
+index 5b34529b816c..6c4ff61b4d1f 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dts
+@@ -17,6 +17,13 @@ speaker_codec: audio-codec {
+ 		pinctrl-names = "default";
+ 	};
+ 
++	battery: battery {
++		compatible = "simple-battery";
++		constant-charge-current-max-microamp = <2200000>;
++		constant-charge-voltage-max-microvolt = <4350000>;
++		charge-term-current-microamp = <300000>;
++	};
++
+ 	clk_pwm: pwm {
+ 		compatible = "clk-pwm";
+ 		#pwm-cells = <2>;
+@@ -124,6 +131,11 @@ &gpu {
+ 	status = "okay";
+ };
+ 
++&max77849_charger {
++	input-current-limit-microamp = <1800000>;
++	monitored-battery = <&battery>;
++};
++
+ &mdss {
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt58.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt58.dts
+index 3d6d9dd3b8a8..f2414753c114 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt58.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt58.dts
+@@ -9,6 +9,13 @@ / {
+ 	compatible = "samsung,gt58", "qcom,msm8916";
+ 	chassis-type = "tablet";
+ 
++	battery: battery {
++		compatible = "simple-battery";
++		constant-charge-current-max-microamp = <1200000>;
++		constant-charge-voltage-max-microvolt = <4350000>;
++		charge-term-current-microamp = <250000>;
++	};
++
+ 	reg_5p4v: regulator-5p4v {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "vlcd_5p4v";
+@@ -89,6 +96,11 @@ &gpu {
+ 	status = "okay";
+ };
+ 
++&max77849_charger {
++	input-current-limit-microamp = <1000000>;
++	monitored-battery = <&battery>;
++};
++
+ &mdss {
+ 	status = "okay";
+ };
+-- 
+2.56.1
+
+
+From d5d28bf56824886f390ca19ad0c1598f3d74163b Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
+Date: Fri, 25 Dec 2026 23:02:05 +0000
+Subject: [PATCH 5/5] MSM8916: arm64: configs: Enable MAX77849 charger
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ arch/arm64/configs/msm8916_defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/arch/arm64/configs/msm8916_defconfig b/arch/arm64/configs/msm8916_defconfig
+index 494348ec0aaf..915e163146f4 100644
+--- a/arch/arm64/configs/msm8916_defconfig
++++ b/arch/arm64/configs/msm8916_defconfig
+@@ -242,6 +242,7 @@ CONFIG_PINCTRL_QCOM_SPMI_PMIC=y
+ CONFIG_POWER_RESET_MSM=y
+ CONFIG_POWER_RESET_QCOM_PON=y
+ CONFIG_BATTERY_MAX17042=m
++CONFIG_CHARGER_MAX77849=m
+ CONFIG_SMB1360=m
+ CONFIG_BATTERY_PM8916_BMS_VM=m
+ CONFIG_CHARGER_PM8916_LBC=m
+@@ -257,6 +258,7 @@ CONFIG_WATCHDOG=y
+ CONFIG_WATCHDOG_SYSFS=y
+ CONFIG_QCOM_WDT=y
+ CONFIG_PM8916_WATCHDOG=y
++CONFIG_MFD_MAX77693=m
+ CONFIG_MFD_SPMI_PMIC=y
+ CONFIG_MFD_RT5033=m
+ CONFIG_REGULATOR_FIXED_VOLTAGE=y
+-- 
+2.56.1
+

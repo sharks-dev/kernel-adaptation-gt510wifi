@@ -5,6 +5,7 @@
 %define extra_config sfos-gt510wifi_defconfig
 %define defconfig %{extra_config}
 %define source_directory linux
+%define apply_patches 1
 
 %define build_modules 1
 %define build_Image 1

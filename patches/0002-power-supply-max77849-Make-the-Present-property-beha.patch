@@ -1,0 +1,61 @@
+From 18215aca81b5024aecaba851fe212453595a02da Mon Sep 17 00:00:00 2001
+From: sharks-dev <ashley+github@sharkey.id.au>
+Date: Sun, 27 Dec 2026 22:00:59 +1100
+Subject: [PATCH] power: supply: max77849: Make the 'Present' property behave
+ as MCE expects & stop the battery being dependent on the charger
+
+---
+ drivers/power/supply/max77849_charger.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/power/supply/max77849_charger.c b/drivers/power/supply/max77849_charger.c
+index e6dfb621f587..4bf28a7a2bce 100644
+--- a/drivers/power/supply/max77849_charger.c
++++ b/drivers/power/supply/max77849_charger.c
+@@ -17,8 +17,6 @@
+ #include <linux/mfd/max77693-common.h>
+ #include <linux/mfd/max77693-private.h>
+ 
+-#define MAX77849_CHG_INT_OK_BATP_MASK		BIT(2)
+-
+ #define MAX77849_CHGIN_DTLS_UVLO_MAX		0x1
+ 
+ #define MAX77849_CC_STEP_UA			40000
+@@ -543,7 +541,6 @@ static enum power_supply_property max77849_charger_props[] = {
+ 	POWER_SUPPLY_PROP_STATUS,
+ 	POWER_SUPPLY_PROP_CHARGE_TYPE,
+ 	POWER_SUPPLY_PROP_HEALTH,
+-	POWER_SUPPLY_PROP_PRESENT,
+ 	POWER_SUPPLY_PROP_ONLINE,
+ 	POWER_SUPPLY_PROP_USB_TYPE,
+ 	POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT,
+@@ -569,9 +566,6 @@ static int max77849_charger_get_property(struct power_supply *psy,
+ 		return max77849_get_charge_type(chg, &val->intval);
+ 	case POWER_SUPPLY_PROP_HEALTH:
+ 		return max77849_get_health(chg, &val->intval);
+-	case POWER_SUPPLY_PROP_PRESENT:
+-		return max77849_get_int_ok(chg, MAX77849_CHG_INT_OK_BATP_MASK,
+-					   &val->intval);
+ 	case POWER_SUPPLY_PROP_ONLINE:
+ 		return max77849_get_int_ok(chg, CHG_INT_OK_CHGIN_MASK,
+ 					   &val->intval);
+@@ -792,9 +786,16 @@ static const struct platform_device_id max77849_charger_id[] = {
+ };
+ MODULE_DEVICE_TABLE(platform, max77849_charger_id);
+ 
++static const struct of_device_id max77849_charger_of_match[] = {
++	{ .compatible = "maxim,max77849-charger" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, max77849_charger_of_match);
++
+ static struct platform_driver max77849_charger_driver = {
+ 	.driver = {
+ 		.name	= "max77849-charger",
++		.of_match_table = max77849_charger_of_match,
+ 	},
+ 	.probe		= max77849_charger_probe,
+ 	.shutdown	= max77849_charger_shutdown,
+-- 
+2.47.3
+
