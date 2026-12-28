@@ -1,0 +1,80 @@
+From 0f1ba971ebb654eceab4ff7e56401fc04726b79e Mon Sep 17 00:00:00 2001
+From: sharks-dev <ashley+github@sharkey.id.au>
+Date: Mon, 28 Dec 2026 18:54:24 +1100
+Subject: [PATCH] arm64: dts: qcom: msm8916-samsung-gt510: Add S Pen digitizer
+ for SM-P550
+
+---
+ .../boot/dts/qcom/msm8916-samsung-gt510.dts   | 58 +++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dts
+index 5b34529..93b5931 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dts
+@@ -223,3 +223,62 @@ tsp_int_rst_default: tsp-int-rst-default-state {
+ 		bias-disable;
+ 	};
+ };
++
++/ {
++	reg_wacom: regulator-wacom {
++		compatible = "regulator-fixed";
++		regulator-name = "wacom_vdd";
++
++		gpio = <&tlmm 17 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		startup-delay-us = <100000>;
++
++		pinctrl-0 = <&wacom_en_default>;
++		pinctrl-names = "default";
++	};
++};
++
++&blsp_i2c3 {
++	status = "okay";
++
++	digitizer@56 {
++		compatible = "wacom,w9007a-lt03";
++		reg = <0x56>;
++
++		interrupts-extended = <&tlmm 49 IRQ_TYPE_EDGE_RISING>;
++
++		vdd-supply = <&reg_wacom>;
++		flash-mode-gpios = <&tlmm 106 GPIO_ACTIVE_HIGH>;
++
++		touchscreen-x-mm = <148>;
++		touchscreen-y-mm = <197>;
++
++		pinctrl-0 = <&wacom_default>;
++		pinctrl-names = "default";
++	};
++};
++
++&tlmm {
++	wacom_en_default: wacom-en-default-state {
++		pins = "gpio17";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	wacom_default: wacom-default-state {
++		irq-pins {
++			pins = "gpio49";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
++
++		fwe-pins {
++			pins = "gpio106";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
++	};
++};
+-- 
+2.43.0
+
