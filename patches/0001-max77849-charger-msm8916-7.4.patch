@@ -1,4 +1,4 @@
-From e5328941f1237e35d6704b9f3fdd4cb5602f4e24 Mon Sep 17 00:00:00 2001
+From 3780a56d430b536816b10c5e9c0564ae5f520416 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
 Date: Fri, 25 Dec 2026 23:02:04 +0000
 Subject: [PATCH 1/5] mfd: max77693: Add support for MAX77849
@@ -18,10 +18,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  3 files changed, 33 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index f9325bcce1b9..cf29798edd05 100644
+index 87ed55c155f0..769737abad86 100644
 --- a/drivers/mfd/Kconfig
 +++ b/drivers/mfd/Kconfig
-@@ -897,7 +897,8 @@ config MFD_MAX77693
+@@ -1008,7 +1008,8 @@ config MFD_MAX77693
  	select REGMAP_I2C
  	select REGMAP_IRQ
  	help
@@ -32,7 +32,7 @@ index f9325bcce1b9..cf29798edd05 100644
  	  and MUIC(Micro USB Interface Controller) controls on chip.
  	  This driver provides common support for accessing the device;
 diff --git a/drivers/mfd/max77693.c b/drivers/mfd/max77693.c
-index 1c485a4c3dcf..1671bca6ebc6 100644
+index 5b553924d3cc..5bfd562e865f 100644
 --- a/drivers/mfd/max77693.c
 +++ b/drivers/mfd/max77693.c
 @@ -48,6 +48,13 @@ static const struct mfd_cell max77693_devs[] = {
@@ -58,8 +58,8 @@ index 1c485a4c3dcf..1671bca6ebc6 100644
 +	int n_cells;
  	int ret = 0;
  
- 	max77693 = devm_kzalloc(&i2c->dev,
-@@ -217,13 +226,15 @@ static int max77693_i2c_probe(struct i2c_client *i2c)
+ 	max77693 = devm_kzalloc_obj(&i2c->dev, struct max77693_dev);
+@@ -216,13 +225,15 @@ static int max77693_i2c_probe(struct i2c_client *i2c)
  		goto err_regmap;
  	}
  
@@ -82,7 +82,7 @@ index 1c485a4c3dcf..1671bca6ebc6 100644
  	}
  
  	ret = regmap_add_irq_chip(max77693->regmap, max77693->irq,
-@@ -266,8 +277,15 @@ static int max77693_i2c_probe(struct i2c_client *i2c)
+@@ -265,8 +276,15 @@ static int max77693_i2c_probe(struct i2c_client *i2c)
  
  	pm_runtime_set_active(max77693->dev);
  
@@ -100,7 +100,7 @@ index 1c485a4c3dcf..1671bca6ebc6 100644
  	if (ret < 0)
  		goto err_mfd;
  
-@@ -307,6 +325,7 @@ static void max77693_i2c_remove(struct i2c_client *i2c)
+@@ -306,6 +324,7 @@ static void max77693_i2c_remove(struct i2c_client *i2c)
  
  static const struct i2c_device_id max77693_i2c_id[] = {
  	{ "max77693", TYPE_MAX77693 },
@@ -108,7 +108,7 @@ index 1c485a4c3dcf..1671bca6ebc6 100644
  	{ }
  };
  MODULE_DEVICE_TABLE(i2c, max77693_i2c_id);
-@@ -345,6 +364,7 @@ static const struct dev_pm_ops max77693_pm = {
+@@ -344,6 +363,7 @@ static const struct dev_pm_ops max77693_pm = {
  #ifdef CONFIG_OF
  static const struct of_device_id max77693_dt_match[] = {
  	{ .compatible = "maxim,max77693" },
@@ -117,20 +117,20 @@ index 1c485a4c3dcf..1671bca6ebc6 100644
  };
  MODULE_DEVICE_TABLE(of, max77693_dt_match);
 diff --git a/include/linux/mfd/max77693-common.h b/include/linux/mfd/max77693-common.h
-index a5bce099f1ed..2a514f2498e0 100644
+index ec2e1b2dceb8..c13d88bdb5e1 100644
 --- a/include/linux/mfd/max77693-common.h
 +++ b/include/linux/mfd/max77693-common.h
 @@ -1,6 +1,6 @@
  /* SPDX-License-Identifier: GPL-2.0+ */
  /*
-- * Common data shared between Maxim 77693 and 77843 drivers
-+ * Common data shared between Maxim 77693, 77843 and 77849 drivers
+- * Common data shared between Maxim 77693, 77705 and 77843 drivers
++ * Common data shared between Maxim 77693, 77705, 77843 and 77849 drivers
   *
   * Copyright (C) 2015 Samsung Electronics
   */
-@@ -12,6 +12,7 @@ enum max77693_types {
- 	TYPE_MAX77693_UNKNOWN,
+@@ -13,6 +13,7 @@ enum max77693_types {
  	TYPE_MAX77693,
+ 	TYPE_MAX77705,
  	TYPE_MAX77843,
 +	TYPE_MAX77849,
  
@@ -140,7 +140,7 @@ index a5bce099f1ed..2a514f2498e0 100644
 2.56.1
 
 
-From fc59d14fbb1dcbad13c1c30914f5c4a09324eeb6 Mon Sep 17 00:00:00 2001
+From 177fd171eb0bd7b9842e547c5b8fb58936b2849b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
 Date: Fri, 25 Dec 2026 23:02:05 +0000
 Subject: [PATCH 2/5] dt-bindings: mfd: maxim,max77693: Add MAX77849
@@ -282,7 +282,7 @@ index 000000000000..24771a48e6a4
 2.56.1
 
 
-From 38e3a8595a8c0a6a624bb4a20afb76574599c908 Mon Sep 17 00:00:00 2001
+From e11a49d44cab39dd6dd2ae422858afec9571733a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
 Date: Fri, 25 Dec 2026 23:02:05 +0000
 Subject: [PATCH 3/5] power: supply: Add MAX77849 charger driver
@@ -309,12 +309,12 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 drivers/power/supply/max77849_charger.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index c039f02971a4..c5ba8985baaa 100644
+index 108f16c465a4..e511b2db997e 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -14011,6 +14011,13 @@ F:	Documentation/devicetree/bindings/*/*max77802.yaml
- F:	drivers/regulator/max77802-regulator.c
- F:	include/dt-bindings/*/*max77802.h
+@@ -16609,6 +16609,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/regulator/maxim,max77838.yaml
+ F:	drivers/regulator/max77838-regulator.c
  
 +MAXIM MAX77849 BATTERY CHARGER DRIVER
 +M:	Michał Szczepaniak <m.szczepaniak.000@gmail.com>
@@ -327,12 +327,12 @@ index c039f02971a4..c5ba8985baaa 100644
  M:	Luca Ceresoli <luca@lucaceresoli.net>
  S:	Supported
 diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index c84db0624c18..7e43fc94739e 100644
+index a8b096bbc089..2fb497b18d5e 100644
 --- a/drivers/power/supply/Kconfig
 +++ b/drivers/power/supply/Kconfig
-@@ -573,6 +573,15 @@ config CHARGER_MAX77693
- 	help
- 	  Say Y to enable support for the Maxim MAX77693 battery charger.
+@@ -653,6 +653,15 @@ config CHARGER_MAX77759
+ 
+ 	  If built as a module, it will be called max77759_charger.
  
 +config CHARGER_MAX77849
 +	tristate "Maxim MAX77849 battery charger driver"
@@ -347,20 +347,20 @@ index c84db0624c18..7e43fc94739e 100644
  	tristate "Maxim MAX77976 battery charger driver"
  	depends on I2C
 diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
-index 5b1b00860b83..df88ec736fac 100644
+index 0973f113a484..327bd11c28ca 100644
 --- a/drivers/power/supply/Makefile
 +++ b/drivers/power/supply/Makefile
-@@ -79,6 +79,7 @@ obj-$(CONFIG_CHARGER_MAX14577)	+= max14577_charger.o
- obj-$(CONFIG_CHARGER_DETECTOR_MAX14656)	+= max14656_charger_detector.o
+@@ -87,6 +87,7 @@ obj-$(CONFIG_CHARGER_DETECTOR_MAX14656)	+= max14656_charger_detector.o
  obj-$(CONFIG_CHARGER_MAX77650)	+= max77650-charger.o
  obj-$(CONFIG_CHARGER_MAX77693)	+= max77693_charger.o
+ obj-$(CONFIG_CHARGER_MAX77705)	+= max77705_charger.o
 +obj-$(CONFIG_CHARGER_MAX77849)	+= max77849_charger.o
  obj-$(CONFIG_CHARGER_MAX77976)	+= max77976_charger.o
+ obj-$(CONFIG_CHARGER_MAX8971)	+= max8971_charger.o
  obj-$(CONFIG_CHARGER_MAX8997)	+= max8997_charger.o
- obj-$(CONFIG_CHARGER_MAX8998)	+= max8998_charger.o
 diff --git a/drivers/power/supply/max77849_charger.c b/drivers/power/supply/max77849_charger.c
 new file mode 100644
-index 000000000000..e6dfb621f587
+index 000000000000..555d00ba4dd3
 --- /dev/null
 +++ b/drivers/power/supply/max77849_charger.c
 @@ -0,0 +1,806 @@
@@ -890,7 +890,7 @@ index 000000000000..e6dfb621f587
 +{
 +	struct max77849_charger *chg = data;
 +
-+	mod_delayed_work(system_wq, &chg->cable_work,
++	mod_delayed_work(system_dfl_wq, &chg->cable_work,
 +			 msecs_to_jiffies(MAX77849_CABLE_DEBOUNCE_MS));
 +
 +	return IRQ_HANDLED;
@@ -1136,7 +1136,7 @@ index 000000000000..e6dfb621f587
 +	if (ret)
 +		return ret;
 +
-+	mod_delayed_work(system_wq, &chg->cable_work, 0);
++	mod_delayed_work(system_dfl_wq, &chg->cable_work, 0);
 +
 +	return 0;
 +}
@@ -1174,7 +1174,7 @@ index 000000000000..e6dfb621f587
 2.56.1
 
 
-From 81aa8ba4cf5b36128b67ba0de3e44bbe02f8fcb0 Mon Sep 17 00:00:00 2001
+From a66eac8e3614753910c52398e7ec82def213edcc Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
 Date: Fri, 25 Dec 2026 23:02:05 +0000
 Subject: [PATCH 4/5] arm64: dts: qcom: msm8916-samsung-gt5: Add MAX77849
@@ -1193,7 +1193,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  3 files changed, 59 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
-index 3e5b03237e2c..1a911c1714d4 100644
+index 39b02bdc5b83..b796da89f74b 100644
 --- a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
 @@ -68,6 +68,24 @@ hall-sensor-switch {
@@ -1230,7 +1230,7 @@ index 3e5b03237e2c..1a911c1714d4 100644
  		pinctrl-0 = <&fuelgauge_int_default>;
  		pinctrl-names = "default";
  	};
-@@ -278,6 +298,21 @@ jack_default: jack-default-state {
+@@ -281,6 +301,21 @@ jack_default: jack-default-state {
  		bias-disable;
  	};
  
@@ -1316,7 +1316,7 @@ index 3d6d9dd3b8a8..f2414753c114 100644
 2.56.1
 
 
-From d5d28bf56824886f390ca19ad0c1598f3d74163b Mon Sep 17 00:00:00 2001
+From 5647c48d933dbff653d6a940e0a4eab66eda23e7 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Micha=C5=82=20Szczepaniak?= <m.szczepaniak.000@gmail.com>
 Date: Fri, 25 Dec 2026 23:02:05 +0000
 Subject: [PATCH 5/5] MSM8916: arm64: configs: Enable MAX77849 charger
@@ -1327,10 +1327,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 2 insertions(+)
 
 diff --git a/arch/arm64/configs/msm8916_defconfig b/arch/arm64/configs/msm8916_defconfig
-index 494348ec0aaf..915e163146f4 100644
+index 3ec22ddc9f8b..a33a3bc6f9fd 100644
 --- a/arch/arm64/configs/msm8916_defconfig
 +++ b/arch/arm64/configs/msm8916_defconfig
-@@ -242,6 +242,7 @@ CONFIG_PINCTRL_QCOM_SPMI_PMIC=y
+@@ -295,6 +295,7 @@ CONFIG_PINCTRL_QCOM_SPMI_PMIC=y
  CONFIG_POWER_RESET_MSM=y
  CONFIG_POWER_RESET_QCOM_PON=y
  CONFIG_BATTERY_MAX17042=m
@@ -1338,7 +1338,7 @@ index 494348ec0aaf..915e163146f4 100644
  CONFIG_SMB1360=m
  CONFIG_BATTERY_PM8916_BMS_VM=m
  CONFIG_CHARGER_PM8916_LBC=m
-@@ -257,6 +258,7 @@ CONFIG_WATCHDOG=y
+@@ -310,6 +311,7 @@ CONFIG_WATCHDOG=y
  CONFIG_WATCHDOG_SYSFS=y
  CONFIG_QCOM_WDT=y
  CONFIG_PM8916_WATCHDOG=y
